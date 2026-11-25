@@ -1,0 +1,8 @@
+# Versiones iguales para los dos. torch 2.2.2 es la última para Mac Intel y exige numpy < 2.
+# Python 3.10, 3.11 o 3.12.
+numpy==1.26.4
+gymnasium==1.0.0
+matplotlib<3.12
+torch==2.2.2
+stable-baselines3==2.4.1
+imageio==2.38.2

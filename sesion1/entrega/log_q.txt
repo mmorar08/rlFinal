@@ -1,0 +1,29 @@
+
+=== Q_LEARNING · TileCoder(n_tiles=(8, 8), num_tilings=8, d=648) · alpha = 0.1 ===
+2000 episodios, 72359 pasos, 12 s
+Últimos 200 episodios: éxito 100.0%, pasos medios 23.5, epsilon final 0.000
+Validación de la política greedy (episodios: éxito, pasos medios)
+     100:  18.0%     9.3
+     200:  25.0%    16.6
+     300:  19.0%    11.6
+     400:  34.0%    13.7
+     500:  65.0%    19.9
+     600:  71.0%    21.1
+     700:  97.0%    24.7
+     800:  96.0%    24.6
+     900:  97.0%    24.6
+    1000:  96.0%    24.6
+    1100:  98.0%    24.5
+    1200:  99.0%    24.6
+    1300: 100.0%    24.8
+    1400: 100.0%    24.7
+    1500: 100.0%    24.8
+    1600: 100.0%    24.7
+    1700: 100.0%    24.7
+    1800: 100.0%    24.7
+    1900:  99.0%    24.9
+    2000: 100.0%    24.8
+
+=== Política greedy en las 100 posiciones de validación ===
+q_learning: llega 100 de 100 · pasos medios 24.80 · finales {np.str_('objetivo'): np.int64(100)}
+Pesos guardados en ../../Entrega_G2/G2_q_learning.npz

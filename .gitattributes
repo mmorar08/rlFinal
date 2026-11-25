@@ -1,0 +1,8 @@
+# Mac y Windows: mismos finales de línea; env.py no se toca nunca
+* text=auto eol=lf
+*.pdf binary
+*.png binary
+*.npz binary
+*.zip binary
+# Si los dos añaden líneas a la vez, git conserva las de ambos
+DECISIONES.md merge=union

@@ -1,0 +1,29 @@
+
+=== SARSA · TileCoder(n_tiles=(8, 8), num_tilings=16, d=1296) · alpha = 0.05 ===
+2000 episodios, 70852 pasos, 11 s
+Últimos 200 episodios: éxito 99.0%, pasos medios 23.9, epsilon final 0.000
+Validación de la política greedy (episodios: éxito, pasos medios)
+     100:  13.0%    10.1
+     200:  38.0%    16.2
+     300:  51.0%    18.1
+     400:  57.0%    20.3
+     500:  59.0%    20.7
+     600:  54.0%    24.8
+     700:  78.0%    25.1
+     800:  48.0%    19.5
+     900:  84.0%    23.4
+    1000:  80.0%    25.2
+    1100:  72.0%    23.3
+    1200:  71.0%    21.0
+    1300:  77.0%    24.9
+    1400:  81.0%    25.2
+    1500:  98.0%    25.4
+    1600: 100.0%    25.6
+    1700:  99.0%    25.4
+    1800:  99.0%    25.4
+    1900: 100.0%    25.7
+    2000: 100.0%    25.6
+
+=== Política greedy en las 100 posiciones de validación ===
+sarsa: llega 100 de 100 · pasos medios 25.64 · finales {np.str_('objetivo'): np.int64(100)}
+Pesos guardados en ../../Entrega_G2/G2_sarsa.npz
