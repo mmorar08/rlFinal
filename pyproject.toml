@@ -1,0 +1,22 @@
+[project]
+name = "rl-almacen-g2"
+version = "0.1.0"
+description = "Proyecto final de RL: agente de almacén (Grupo 2)"
+requires-python = ">=3.12,<3.13"
+# Marcos tiene un Mac Intel (x86_64, sin CUDA). Topes que no se pueden subir:
+# - torch 2.2.2: última con wheel para Mac Intel.
+# - numpy < 2: torch 2.2.2 está compilado contra numpy 1.x.
+# - stable-baselines3 2.4.1: comprobada con torch 2.2.2 y gymnasium 1.0.0.
+dependencies = [
+    "torch==2.2.2",
+    "numpy<2",
+    "stable-baselines3==2.4.1",
+    "gymnasium==1.0.0",
+    "matplotlib",
+    "imageio",
+]
+
+[tool.uv]
+package = false
+# Si una dependencia no tiene versión para Mac Intel, `uv add`/`uv lock` falla aquí y no en el Mac.
+required-environments = ["sys_platform == 'darwin' and platform_machine == 'x86_64'"]

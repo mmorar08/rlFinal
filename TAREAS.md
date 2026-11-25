@@ -10,6 +10,7 @@ Una tarea en curso = una persona y unos ficheros. Cógela, haz commit y súbelo 
 ## Pendiente (en orden)
 
 - [ ] **Integrar lo que Alejandro ya tiene hecho** (sin esto, no se empieza código nuevo)
+- [ ] Alejandro revisa `AGENTS.md` y las filas «acordar» de `REGISTRO.md`
 - [ ] Acordar el MDP: estado (características), recompensa y γ de cada entorno
 - [ ] Elegir algoritmo
 - [ ] Entorno 1: entrenar y evaluar
