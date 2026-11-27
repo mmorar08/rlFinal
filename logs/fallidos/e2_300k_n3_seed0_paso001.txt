@@ -1,0 +1,3 @@
+[   20000 pasos ·   165 s · eps 0.87 · éxito train(100) 0%] validación: éxito 0.0% · choque 0.0% · entrega fallida 0.0% · sin terminar 100.0% · pasos medios (éxitos) nan
+[   40000 pasos ·   346 s · eps 0.75 · éxito train(100) 0%] validación: éxito 0.0% · choque 0.0% · entrega fallida 0.0% · sin terminar 100.0% · pasos medios (éxitos) nan
+[   60000 pasos ·   515 s · eps 0.62 · éxito train(100) 0%] validación: éxito 0.0% · choque 0.0% · entrega fallida 0.0% · sin terminar 100.0% · pasos medios (éxitos) nan

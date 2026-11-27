@@ -1,0 +1,20 @@
+[   20000 pasos ·   141 s · eps 0.87 · éxito train(100) 0%] validación: éxito 0.0% · choque 0.0% · entrega fallida 0.0% · sin terminar 100.0% · pasos medios (éxitos) nan
+[   40000 pasos ·   298 s · eps 0.75 · éxito train(100) 0%] validación: éxito 0.0% · choque 11.0% · entrega fallida 0.0% · sin terminar 89.0% · pasos medios (éxitos) nan
+[   60000 pasos ·   462 s · eps 0.62 · éxito train(100) 0%] validación: éxito 0.0% · choque 0.0% · entrega fallida 0.0% · sin terminar 100.0% · pasos medios (éxitos) nan
+[   80000 pasos ·   588 s · eps 0.49 · éxito train(100) 0%] validación: éxito 0.0% · choque 87.0% · entrega fallida 0.0% · sin terminar 13.0% · pasos medios (éxitos) nan
+[  100000 pasos ·   749 s · eps 0.37 · éxito train(100) 4%] validación: éxito 2.0% · choque 0.0% · entrega fallida 0.0% · sin terminar 98.0% · pasos medios (éxitos) 35.0
+[  120000 pasos ·   894 s · eps 0.24 · éxito train(100) 13%] validación: éxito 95.0% · choque 0.0% · entrega fallida 0.0% · sin terminar 5.0% · pasos medios (éxitos) 39.9
+[  140000 pasos ·  1031 s · eps 0.11 · éxito train(100) 47%] validación: éxito 81.0% · choque 0.0% · entrega fallida 0.0% · sin terminar 19.0% · pasos medios (éxitos) 39.3
+[  160000 pasos ·  1168 s · eps 0.05 · éxito train(100) 70%] validación: éxito 95.0% · choque 0.0% · entrega fallida 0.0% · sin terminar 5.0% · pasos medios (éxitos) 38.8
+[  180000 pasos ·  1324 s · eps 0.05 · éxito train(100) 74%] validación: éxito 100.0% · choque 0.0% · entrega fallida 0.0% · sin terminar 0.0% · pasos medios (éxitos) 39.0
+[  200000 pasos ·  1470 s · eps 0.05 · éxito train(100) 73%] validación: éxito 100.0% · choque 0.0% · entrega fallida 0.0% · sin terminar 0.0% · pasos medios (éxitos) 38.6
+[  220000 pasos ·  1607 s · eps 0.05 · éxito train(100) 69%] validación: éxito 97.0% · choque 0.0% · entrega fallida 0.0% · sin terminar 3.0% · pasos medios (éxitos) 38.3
+[  240000 pasos ·  1734 s · eps 0.05 · éxito train(100) 66%] validación: éxito 100.0% · choque 0.0% · entrega fallida 0.0% · sin terminar 0.0% · pasos medios (éxitos) 39.0
+[  260000 pasos ·  1863 s · eps 0.05 · éxito train(100) 75%] validación: éxito 99.0% · choque 0.0% · entrega fallida 0.0% · sin terminar 1.0% · pasos medios (éxitos) 38.7
+[  280000 pasos ·  1990 s · eps 0.05 · éxito train(100) 79%] validación: éxito 98.0% · choque 0.0% · entrega fallida 0.0% · sin terminar 2.0% · pasos medios (éxitos) 38.4
+[  300000 pasos ·  2120 s · eps 0.05 · éxito train(100) 77%] validación: éxito 93.0% · choque 0.0% · entrega fallida 0.0% · sin terminar 7.0% · pasos medios (éxitos) 38.4
+Pesos restaurados de la mejor validación: paso 200000 (éxito 100%, pasos medios 38.6)
+
+=== Entorno 2 · evaluación final (100 posiciones) ===
+éxito 99.0% · choque 0.0% · entrega fallida 0.0% · sin terminar 1.0% · pasos medios (éxitos) 38.1
+Agente guardado en agentes/e2.pt

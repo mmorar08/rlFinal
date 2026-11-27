@@ -4,6 +4,7 @@
 *.png binary
 *.gif binary
 *.npz binary
+*.pt binary
 *.zip binary
 # Si los dos añaden filas a la vez, git conserva las de ambos
 REGISTRO.md merge=union

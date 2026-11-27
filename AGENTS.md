@@ -7,8 +7,22 @@ con el suyo, sobre **el mismo código**. Quién es el usuario: `git config user.
 ```bash
 uv sync                        # instalar lo de uv.lock
 uv run python env.py           # el entorno funciona
-uv run python evaluar.py       # referencia aleatoria
+uv run python main.py --entorno N --pasos P --guarda agentes/eN.pt   # entrenar
+uv run python main.py --entorno N --carga agentes/eN.pt              # solo evaluar
+uv run python grabar_videos.py --entorno N --carga agentes/eN.pt     # GIF
 ```
+`main.py` guarda en `resultados/eN/` las curvas, `evaluacion.json` y el historial. Guarda el log con
+`... | tee logs/eN_<pasos>_seed<S>.txt`. Un modelo que se sustituye pasa a `agentes/previos/`, y uno que no
+funcionó, a `agentes/fallidos/` con su log en `logs/fallidos/`.
+
+## El código (de Alejandro, 2026-11-26)
+- `caracteristicas.py`: x(s) de 15 valores en [-1, 1]: posición, lleva objeto, vector y distancia al objetivo actual
+  (objeto más cercano o zona), puede coger, en zona, 4 rayos de distancia libre y distancia a cada objeto.
+- `recompensa.py`: ±10 en terminales, −0,1 por paso y por acción sin efecto, +1 al coger (2 y 3) y shaping por
+  potencial con γ_shaping = 1 (Φ = −distancia restante). Los comentarios explican los intentos fallidos.
+- `dqn.py`: DQN escrito a mano en torch (Double DQN, n pasos, Huber, replay, red objetivo). No usa SB3.
+- `entrenamiento.py`: se queda con los pesos de la mejor validación (100 posiciones, semilla 2628).
+- `evaluacion.py`: evaluación greedy desde posiciones fijas; `main.py` evalúa 100 posiciones con semilla 2627.
 
 ## Versiones (no subirlas)
 - Marcos tiene un **Mac Intel (x86_64), sin GPU y con 8 GB**. Python 3.12, **torch 2.2.2**, **numpy < 2**, SB3 2.4.1,
@@ -38,9 +52,10 @@ uv run python evaluar.py       # referencia aleatoria
 **Para mejorar el entrenamiento**
 1. Hipótesis apoyada en la teoría, antes de lanzar.
 2. Un solo cambio cada vez, al menos 3 semillas para concluir.
-3. Medir con `evaluar.py` y mirar cómo falla (choque, soltar fuera, bucle), no solo el éxito.
+3. Medir con la evaluación de `main.py` y mirar cómo falla (choque, soltar fuera, bucle), no solo el éxito.
 4. Fichero en `cuaderno/` (plantilla en su README) y **fila en `REGISTRO.md`**, también si no funcionó.
-5. Si mejora lo mejor que hay: modelo a `modelos/` y actualizar su tabla.
+5. Si mejora lo mejor que hay: el anterior a `agentes/previos/`, el nuevo a `agentes/eN.pt` y actualizar la tabla de
+   `agentes/README.md`.
 
 **Al acabar**
 1. Comprueba que funciona, actualiza `TAREAS.md` y `REGISTRO.md`, y haz commit pequeño en español (qué y por qué).
@@ -85,4 +100,4 @@ uv run python evaluar.py       # referencia aleatoria
 - Validar con 1000 posiciones y varias semillas, no con una.
 
 ## Datos que faltan
-Fecha de la presentación; dónde está lo que Alejandro ya tiene hecho.
+Fecha de la presentación.

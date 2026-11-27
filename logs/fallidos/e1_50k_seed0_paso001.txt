@@ -1,0 +1,14 @@
+[    5000 pasos ·    31 s · eps 0.81 · éxito train(100) 22%] validación: éxito 84.0% · choque 3.0% · entrega fallida 0.0% · sin terminar 13.0% · pasos medios (éxitos) 13.0
+[   10000 pasos ·    80 s · eps 0.62 · éxito train(100) 44%] validación: éxito 55.0% · choque 3.0% · entrega fallida 0.0% · sin terminar 42.0% · pasos medios (éxitos) 14.2
+[   15000 pasos ·   125 s · eps 0.43 · éxito train(100) 58%] validación: éxito 71.0% · choque 3.0% · entrega fallida 0.0% · sin terminar 26.0% · pasos medios (éxitos) 14.4
+[   20000 pasos ·   191 s · eps 0.24 · éxito train(100) 64%] validación: éxito 14.0% · choque 3.0% · entrega fallida 0.0% · sin terminar 83.0% · pasos medios (éxitos) 16.0
+[   25000 pasos ·   272 s · eps 0.05 · éxito train(100) 66%] validación: éxito 2.0% · choque 0.0% · entrega fallida 0.0% · sin terminar 98.0% · pasos medios (éxitos) 8.5
+[   30000 pasos ·   337 s · eps 0.05 · éxito train(100) 68%] validación: éxito 11.0% · choque 0.0% · entrega fallida 0.0% · sin terminar 89.0% · pasos medios (éxitos) 9.3
+[   35000 pasos ·   398 s · eps 0.05 · éxito train(100) 75%] validación: éxito 28.0% · choque 0.0% · entrega fallida 0.0% · sin terminar 72.0% · pasos medios (éxitos) 9.8
+[   40000 pasos ·   451 s · eps 0.05 · éxito train(100) 91%] validación: éxito 48.0% · choque 0.0% · entrega fallida 0.0% · sin terminar 52.0% · pasos medios (éxitos) 14.6
+[   45000 pasos ·   506 s · eps 0.05 · éxito train(100) 93%] validación: éxito 45.0% · choque 0.0% · entrega fallida 0.0% · sin terminar 55.0% · pasos medios (éxitos) 15.0
+[   50000 pasos ·   558 s · eps 0.05 · éxito train(100) 94%] validación: éxito 53.0% · choque 0.0% · entrega fallida 0.0% · sin terminar 47.0% · pasos medios (éxitos) 13.5
+
+=== Entorno 1 · evaluación final (100 posiciones) ===
+éxito 53.0% · choque 0.0% · entrega fallida 0.0% · sin terminar 47.0% · pasos medios (éxitos) 13.5
+Agente guardado en agentes/e1.pt

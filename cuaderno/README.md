@@ -12,6 +12,6 @@ Un fichero por experimento, `AAAA-MM-DD_quien_tema.md` (así nunca hay conflicto
 - MDP: estado, recompensa, γ
 - Algoritmo e hiperparámetros; pasos de entrenamiento:
 - Comando:
-- Resultado de `evaluar.py`:
+- Resultado (evaluación de `main.py`, `resultados/eN/evaluacion.json`):
 - Conclusión y siguiente paso:
 ```

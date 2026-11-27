@@ -9,17 +9,18 @@ Una tarea en curso = una persona y unos ficheros. Cógela, haz commit y súbelo 
 
 ## Pendiente (en orden)
 
-- [ ] **Integrar lo que Alejandro ya tiene hecho** (sin esto, no se empieza código nuevo)
-- [ ] Alejandro revisa `AGENTS.md` y las filas «acordar» de `REGISTRO.md`
-- [ ] Acordar el MDP: estado (características), recompensa y γ de cada entorno
-- [ ] Elegir algoritmo
-- [ ] Entorno 1: entrenar y evaluar
-- [ ] Entorno 2: entrenar y evaluar (solo con el 1 resuelto)
-- [ ] Entorno 3: entrenar y evaluar (solo con el 2 resuelto)
-- [ ] Curvas de entrenamiento y vídeos de evaluación
+- [ ] Alejandro: clonar el repo, revisar `AGENTS.md` y las filas «acordar» de `REGISTRO.md`
+- [ ] Alejandro: pasar a `cuaderno/` las notas de sus experimentos del 20–26/11 (las de su Claude, si las tiene)
+- [ ] Marcos: entender y saber defender `caracteristicas.py`, `recompensa.py`, `dqn.py` y `entrenamiento.py`
+- [ ] Repetir los tres entornos con 3 semillas (ahora solo seed 0)
+- [ ] Atacar los fallos «sin terminar» (bucles), sobre todo en el entorno 1
+- [ ] Opción en `main.py` para evaluar en 1000 posiciones (semilla 777)
+- [ ] Revisar curvas y vídeos de `resultados/` para la presentación
 - [ ] Presentación (máx. 8 min) y ensayo de las preguntas individuales
 - [ ] Cuaderno de laboratorio revisado para entregar
 
 ## Hecho
 
-- [x] 2026-11-25 · Repo común, entorno Python y evaluación (Marcos)
+- [x] 2026-11-25 · Repo común y entorno Python (Marcos)
+- [x] 2026-11-26 · Características, recompensas, DQN y agentes de los 3 entornos (Alejandro)
+- [x] 2026-11-27 · Código de Alejandro integrado y reevaluado en el Mac de Marcos (Marcos)

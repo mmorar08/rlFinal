@@ -1,0 +1,26 @@
+[   25000 pasos ·   243 s · eps 0.91 · éxito train(100) 0%] validación: éxito 0.0% · choque 0.0% · entrega fallida 0.0% · sin terminar 100.0% · pasos medios (éxitos) nan · retorno medio -56.85
+[   50000 pasos ·   461 s · eps 0.81 · éxito train(100) 0%] validación: éxito 0.0% · choque 5.0% · entrega fallida 0.0% · sin terminar 95.0% · pasos medios (éxitos) nan · retorno medio -43.54
+[   75000 pasos ·   705 s · eps 0.72 · éxito train(100) 0%] validación: éxito 0.0% · choque 0.0% · entrega fallida 0.0% · sin terminar 100.0% · pasos medios (éxitos) nan · retorno medio -77.73
+[  100000 pasos ·   900 s · eps 0.62 · éxito train(100) 0%] validación: éxito 0.0% · choque 12.0% · entrega fallida 0.0% · sin terminar 88.0% · pasos medios (éxitos) nan · retorno medio -40.96
+[  125000 pasos ·  1088 s · eps 0.53 · éxito train(100) 4%] validación: éxito 3.0% · choque 12.0% · entrega fallida 0.0% · sin terminar 85.0% · pasos medios (éxitos) 62.7 · retorno medio -42.43
+[  150000 pasos ·  1258 s · eps 0.43 · éxito train(100) 6%] validación: éxito 68.0% · choque 0.0% · entrega fallida 0.0% · sin terminar 32.0% · pasos medios (éxitos) 37.5 · retorno medio -8.77
+[  175000 pasos ·  1448 s · eps 0.34 · éxito train(100) 7%] validación: éxito 19.0% · choque 0.0% · entrega fallida 0.0% · sin terminar 81.0% · pasos medios (éxitos) 41.3 · retorno medio -37.36
+[  200000 pasos ·  1611 s · eps 0.24 · éxito train(100) 23%] validación: éxito 98.0% · choque 0.0% · entrega fallida 0.0% · sin terminar 2.0% · pasos medios (éxitos) 36.7 · retorno medio 13.88
+[  225000 pasos ·  1774 s · eps 0.15 · éxito train(100) 37%] validación: éxito 95.0% · choque 0.0% · entrega fallida 0.0% · sin terminar 5.0% · pasos medios (éxitos) 37.1 · retorno medio 12.45
+[  250000 pasos ·  1943 s · eps 0.05 · éxito train(100) 79%] validación: éxito 96.0% · choque 0.0% · entrega fallida 0.0% · sin terminar 4.0% · pasos medios (éxitos) 37.1 · retorno medio 11.67
+[  275000 pasos ·  2113 s · eps 0.05 · éxito train(100) 74%] validación: éxito 89.0% · choque 0.0% · entrega fallida 0.0% · sin terminar 11.0% · pasos medios (éxitos) 36.1 · retorno medio 4.16
+[  300000 pasos ·  2278 s · eps 0.05 · éxito train(100) 73%] validación: éxito 94.0% · choque 0.0% · entrega fallida 0.0% · sin terminar 6.0% · pasos medios (éxitos) 36.6 · retorno medio 10.78
+[  325000 pasos ·  2415 s · eps 0.05 · éxito train(100) 73%] validación: éxito 99.0% · choque 0.0% · entrega fallida 0.0% · sin terminar 1.0% · pasos medios (éxitos) 36.5 · retorno medio 15.06
+[  350000 pasos ·  2530 s · eps 0.05 · éxito train(100) 78%] validación: éxito 96.0% · choque 0.0% · entrega fallida 0.0% · sin terminar 4.0% · pasos medios (éxitos) 37.1 · retorno medio 13.15
+[  375000 pasos ·  2637 s · eps 0.05 · éxito train(100) 79%] validación: éxito 98.0% · choque 0.0% · entrega fallida 0.0% · sin terminar 2.0% · pasos medios (éxitos) 36.6 · retorno medio 13.93
+[  400000 pasos ·  2749 s · eps 0.05 · éxito train(100) 83%] validación: éxito 97.0% · choque 0.0% · entrega fallida 0.0% · sin terminar 3.0% · pasos medios (éxitos) 36.2 · retorno medio 12.85
+[  425000 pasos ·  2902 s · eps 0.05 · éxito train(100) 72%] validación: éxito 94.0% · choque 1.0% · entrega fallida 0.0% · sin terminar 5.0% · pasos medios (éxitos) 36.1 · retorno medio 12.32
+[  450000 pasos ·  3054 s · eps 0.05 · éxito train(100) 81%] validación: éxito 90.0% · choque 0.0% · entrega fallida 0.0% · sin terminar 10.0% · pasos medios (éxitos) 37.1 · retorno medio 8.51
+[  475000 pasos ·  3204 s · eps 0.05 · éxito train(100) 73%] validación: éxito 96.0% · choque 0.0% · entrega fallida 0.0% · sin terminar 4.0% · pasos medios (éxitos) 36.2 · retorno medio 12.17
+[  500000 pasos ·  3367 s · eps 0.05 · éxito train(100) 74%] validación: éxito 99.0% · choque 0.0% · entrega fallida 0.0% · sin terminar 1.0% · pasos medios (éxitos) 36.3 · retorno medio 14.62
+Pesos restaurados de la mejor validación: paso 500000 (éxito 99%, pasos medios 36.3)
+
+=== Entorno 3 · evaluación final (100 posiciones) ===
+éxito 97.0% · choque 0.0% · entrega fallida 0.0% · sin terminar 3.0% · pasos medios (éxitos) 35.1 · retorno medio 13.11
+Agente guardado en agentes/e3.pt
+Resultados guardados en resultados\e3/

@@ -1,0 +1,40 @@
+{
+  "tasa_exito": 0.99,
+  "tasa_choque": 0.0,
+  "tasa_entrega_fallida": 0.0,
+  "tasa_sin_terminar": 0.01,
+  "pasos_medios": 38.101010101010104,
+  "retorno_medio": 15.376715355576316,
+  "pasos_medios_todos": 42.72,
+  "mejor_punto": [
+    200000,
+    1.0,
+    38.64
+  ],
+  "config": {
+    "entorno": 2,
+    "pasos": 300000,
+    "gamma": 0.99,
+    "lr": 0.0005,
+    "batch": 64,
+    "capacidad": 100000,
+    "actualiza_objetivo": 1000,
+    "sin_double": false,
+    "ocultas": [
+      128,
+      128
+    ],
+    "n_pasos": 3,
+    "eps_final": 0.05,
+    "eps_fraccion": 0.5,
+    "empieza_aprender": 1000,
+    "max_pasos_episodio": 1000,
+    "evalua_cada": 20000,
+    "seed": 0,
+    "guarda": "agentes/e2.pt",
+    "carga": null,
+    "graficas": false,
+    "resultados": "resultados",
+    "render": 0
+  }
+}
