@@ -15,7 +15,7 @@ Una tarea en curso = una persona y unos ficheros. Cógela, haz commit y súbelo 
 - [ ] Repetir los tres entornos con 3 semillas (ahora solo seed 0)
 - [ ] Atacar los fallos «sin terminar» (bucles), sobre todo en el entorno 1
 - [ ] Opción en `main.py` para evaluar en 1000 posiciones (semilla 777)
-- [ ] Revisar curvas y vídeos de `resultados/` para la presentación
+- [ ] Alejandro: revisar el borrador de `presentacion/` (PDF, guion y preguntas) y ensayar 8 min
 - [ ] Presentación (máx. 8 min) y ensayo de las preguntas individuales
 - [ ] Cuaderno de laboratorio revisado para entregar
 
@@ -23,4 +23,5 @@ Una tarea en curso = una persona y unos ficheros. Cógela, haz commit y súbelo 
 
 - [x] 2026-11-25 · Repo común y entorno Python (Marcos)
 - [x] 2026-11-26 · Características, recompensas, DQN y agentes de los 3 entornos (Alejandro)
+- [x] 2026-12-02 · Borrador de presentación, guion y preguntas (Marcos)
 - [x] 2026-11-27 · Código de Alejandro integrado y reevaluado en el Mac de Marcos (Marcos)

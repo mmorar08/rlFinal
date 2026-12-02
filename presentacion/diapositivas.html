@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Proyecto final RL · Almacén · Grupo 2</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  :root {
+    --tinta: #0b0b0b; --tinta2: #52514e; --suave: #8c8b85; --linea: #e6e5e0;
+    --fondo: #fcfcfb; --azul: #2a78d6; --naranja: #eb6834; --aqua: #1baf7a; --panel: #f3f2ee;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--tinta); background: #ddd; }
+  .s { width: 1280px; height: 720px; background: var(--fondo); position: relative; overflow: hidden;
+       padding: 56px 72px 48px; page-break-after: always; display: flex; flex-direction: column; }
+  .s:last-child { page-break-after: auto; }
+  .sec { font-size: 15px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--azul); margin-bottom: 10px; }
+  h1 { font-size: 40px; line-height: 1.12; font-weight: 700; letter-spacing: -.01em; margin-bottom: 26px; max-width: 1050px; }
+  .num { position: absolute; right: 40px; bottom: 26px; font-size: 14px; color: var(--suave); }
+  .cuerpo { flex: 1; display: flex; gap: 44px; min-height: 0; }
+  .col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
+  ul { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+  li { font-size: 21px; line-height: 1.38; padding-left: 22px; position: relative; color: var(--tinta); }
+  li::before { content: ""; position: absolute; left: 0; top: .62em; width: 8px; height: 8px; border-radius: 2px; background: var(--azul); }
+  li small { display: block; font-size: 17px; color: var(--tinta2); margin-top: 2px; }
+  b { font-weight: 650; }
+  .nota { font-size: 16px; color: var(--tinta2); line-height: 1.4; }
+  table { border-collapse: collapse; font-size: 18px; width: 100%; }
+  th { text-align: left; font-weight: 600; color: var(--tinta2); font-size: 15px; text-transform: uppercase; letter-spacing: .04em;
+       padding: 8px 12px; border-bottom: 2px solid var(--tinta2); }
+  td { padding: 9px 12px; border-bottom: 1px solid var(--linea); vertical-align: top; line-height: 1.3; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  .pos { color: #1c7a55; font-weight: 600; } .neg { color: #b4441c; font-weight: 600; }
+  /* portada */
+  .portada { justify-content: center; padding-left: 96px; }
+  .portada h1 { font-size: 60px; margin-bottom: 18px; }
+  .portada .sub { font-size: 26px; color: var(--tinta2); margin-bottom: 48px; }
+  .portada .autores { font-size: 20px; color: var(--tinta2); line-height: 1.6; }
+  .portada .barra { position: absolute; left: 0; top: 0; bottom: 0; width: 16px; background: var(--azul); }
+  /* tubería */
+  .tubo { display: flex; align-items: stretch; gap: 0; margin: 8px 0 30px; }
+  .caja { flex: 1; background: var(--panel); border-radius: 10px; padding: 16px 16px 14px; }
+  .caja .t { font-size: 14px; color: var(--tinta2); text-transform: uppercase; letter-spacing: .05em; font-weight: 600; margin-bottom: 6px; }
+  .caja .v { font-size: 20px; font-weight: 650; line-height: 1.25; }
+  .caja .d { font-size: 15px; color: var(--tinta2); margin-top: 6px; line-height: 1.35; }
+  .caja.dest { background: #e3eefb; }
+  .flecha { width: 34px; display: flex; align-items: center; justify-content: center; color: var(--suave); font-size: 26px; }
+  /* cifras */
+  .cifras { display: flex; gap: 20px; margin-bottom: 26px; }
+  .cifra { flex: 1; background: var(--panel); border-radius: 12px; padding: 18px 22px; }
+  .cifra .e { font-size: 15px; font-weight: 600; color: var(--tinta2); text-transform: uppercase; letter-spacing: .05em; }
+  .cifra .g { font-size: 52px; font-weight: 700; letter-spacing: -.02em; margin: 2px 0 4px; font-variant-numeric: tabular-nums; }
+  .cifra .p { font-size: 17px; color: var(--tinta2); line-height: 1.4; }
+  .tres { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 26px; }
+  .tres h3 { font-size: 19px; margin-bottom: 8px; }
+  .tres p { font-size: 17px; line-height: 1.42; color: var(--tinta2); }
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="s portada">
+  <div class="barra"></div>
+  <h1>Un agente que coge y entrega<br>objetos en un almacén</h1>
+  <div class="sub">Proyecto final de Reinforcement Learning · DQN con ingeniería de características</div>
+  <div class="autores">Grupo 2 · Alejandro y Marcos<br>MUIINT · curso 2026/2027</div>
+</section>
+
+<!-- 2 -->
+<section class="s">
+  <div class="sec">El problema</div>
+  <h1>Tres entornos, de menos a más difícil</h1>
+  <div class="cuerpo" style="flex-direction:column; gap:18px">
+    <div style="flex:1; min-height:0"><img src="figuras/almacen.png" style="margin:0 auto"></div>
+    <div class="tres">
+      <div><h3>Acciones</h3><p>Arriba, abajo, izquierda, derecha (0,25 m), coger y soltar. Coger funciona a 0,8 m o menos del objeto.</p></div>
+      <div><h3>Fracaso</h3><p>Chocar con una pared o estantería, o soltar el objeto fuera de la zona verde. Las dos cosas terminan el episodio.</p></div>
+      <div><h3>Objetivo</h3><p>Coger (1) o entregar (2 y 3) en el menor número de pasos. Al azar: 10 % coge y <b>0 % entrega</b>.</p></div>
+    </div>
+  </div>
+  <div class="num">2</div>
+</section>
+
+<!-- 3 -->
+<section class="s">
+  <div class="sec">Sesión 1 · resumen</div>
+  <h1>De la sesión 1 nos llevamos tres lecciones</h1>
+  <div class="cuerpo">
+    <div class="col" style="flex:1.05">
+      <ul>
+        <li>Navegación con <b>tile coding</b> + SARSA y Q-learning semigradiente.<small>Mejor: SARSA, tiles 8×8 y 16 tilings → 1000/1000 llegadas sin choques.</small></li>
+        <li>El tamaño del tile importa más que el número de tilings.<small>Tiles grandes: el valor «salta» las estanterías. Pequeños: no da tiempo a propagarlo.</small></li>
+        <li>Choque −100 y paso −1.<small>Si chocar cuesta poco, al agente le sale más barato estrellarse que llegar.</small></li>
+        <li>Los fallos eran <b>bucles</b>, no choques.<small>Por eso validamos con muchas posiciones y una política greedy.</small></li>
+      </ul>
+    </div>
+    <div class="col" style="flex:.95; justify-content:center"><img src="../sesion1/claude/figuras/sarsa_v1_mapa.png"><p class="nota">Primera versión de SARSA (75 %): política y valores. Los bucles se concentraban abajo, lejos del objetivo.</p></div>
+  </div>
+  <div class="num">3</div>
+</section>
+
+<!-- 4 -->
+<section class="s">
+  <div class="sec">Metodología</div>
+  <h1>Un mismo algoritmo para los tres entornos, entrenado por orden</h1>
+  <div class="tubo">
+    <div class="caja"><div class="t">Observación</div><div class="v">11 números</div><div class="d">posición del agente y de los 3 objetos, lleva objeto</div></div>
+    <div class="flecha">→</div>
+    <div class="caja dest"><div class="t">Estado x(s)</div><div class="v">15 características</div><div class="d">diseñadas a mano; sin imagen</div></div>
+    <div class="flecha">→</div>
+    <div class="caja"><div class="t">Red neuronal</div><div class="v">15 → 128 → 128 → 6</div><div class="d">aproxima q̂(s, a) para cada acción</div></div>
+    <div class="flecha">→</div>
+    <div class="caja"><div class="t">Política</div><div class="v">ε-greedy</div><div class="d">al evaluar: greedy (ε = 0)</div></div>
+    <div class="flecha">→</div>
+    <div class="caja dest"><div class="t">Recompensa</div><div class="v">una por entorno</div><div class="d">terminal + coste por paso + shaping</div></div>
+  </div>
+  <div class="cuerpo">
+    <div class="col" style="flex:1">
+      <ul>
+        <li><b>Orden 1 → 2 → 3:</b> lo que funciona en un entorno es el punto de partida del siguiente.</li>
+        <li><b>Un único agente por entorno:</b> la misma red decide cuándo ir al objeto, cuándo cogerlo y cuándo soltarlo.</li>
+      </ul>
+    </div>
+    <div class="col" style="flex:1">
+      <ul>
+        <li><b>Un cambio cada vez:</b> se valida con la política greedy y se apunta en el cuaderno, también cuando falla.</li>
+        <li><b>Evaluación final</b> en posiciones que no se usan durante el entrenamiento.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="num">4</div>
+</section>
+
+<!-- 5 -->
+<section class="s">
+  <div class="sec">MDP · estado</div>
+  <h1>El estado describe la tarea desde el punto de vista del agente</h1>
+  <div class="cuerpo">
+    <div class="col" style="flex:1.15">
+      <table>
+        <tr><th>Características</th><th class="n">Nº</th><th>Para qué sirven</th></tr>
+        <tr><td>Posición (x, y) / 10</td><td class="n">2</td><td>Dónde está</td></tr>
+        <tr><td>Lleva objeto</td><td class="n">1</td><td>En qué fase de la tarea está</td></tr>
+        <tr><td><b>Vector y distancia al objetivo</b></td><td class="n">3</td><td>Objeto más cercano o, si lo lleva, la zona de entrega</td></tr>
+        <tr><td>¿Puede coger? · ¿Está en la zona?</td><td class="n">2</td><td>Cuándo coger y cuándo soltar</td></tr>
+        <tr><td>4 rayos de espacio libre</td><td class="n">4</td><td>Evitar paredes y estanterías</td></tr>
+        <tr><td>Distancia a cada objeto</td><td class="n">3</td><td>Elegir el objeto</td></tr>
+      </table>
+      <p class="nota" style="margin-top:14px">Todo normalizado a [−1, 1]. El <b>vector relativo</b> al objetivo es lo que permite generalizar en el entorno 3: aunque el objeto cambie de sitio, «ir hacia él» significa lo mismo.</p>
+    </div>
+    <div class="col" style="flex:.85; justify-content:center"><img src="figuras/caracteristicas.png"></div>
+  </div>
+  <div class="num">5</div>
+</section>
+
+<!-- 6 -->
+<section class="s">
+  <div class="sec">MDP · recompensa</div>
+  <h1>Recompensa: premiar el final, cobrar cada paso y orientar con un potencial</h1>
+  <div class="cuerpo">
+    <div class="col" style="flex:1.1">
+      <table>
+        <tr><th>Evento</th><th class="n">Entorno 1</th><th class="n">Entornos 2 y 3</th></tr>
+        <tr><td>Coger</td><td class="n pos">+10 (fin)</td><td class="n pos">+1</td></tr>
+        <tr><td>Entregar en la zona</td><td class="n">—</td><td class="n pos">+10 (fin)</td></tr>
+        <tr><td>Chocar · soltar fuera</td><td class="n neg">−10</td><td class="n neg">−10</td></tr>
+        <tr><td>Cada paso</td><td class="n neg">−0,1</td><td class="n neg">−0,1</td></tr>
+        <tr><td>Coger o soltar sin efecto</td><td class="n neg">−0,1 extra</td><td class="n neg">−0,1 extra</td></tr>
+        <tr><td>Shaping F = Φ(s′) − Φ(s)</td><td class="n">Φ = −dist. al objeto</td><td class="n">Φ = −dist. restante</td></tr>
+      </table>
+      <p class="nota" style="margin-top:14px"><b>Shaping basado en potencial</b> (Ng et al., 1999): cada paso que acerca suma ≈ +0,25 y cada paso que aleja resta lo mismo. Como es una diferencia de potenciales, una ida y vuelta suma 0: <b>dar vueltas no da puntos</b>.</p>
+    </div>
+    <div class="col" style="flex:.9; justify-content:center"><img src="figuras/potencial.png"></div>
+  </div>
+  <div class="num">6</div>
+</section>
+
+<!-- 7 -->
+<section class="s">
+  <div class="sec">Algoritmo</div>
+  <h1>Deep Q-Network implementado por nosotros, con tres mejoras vistas en clase</h1>
+  <div class="cuerpo">
+    <div class="col" style="flex:1">
+      <ul>
+        <li><b>Experience replay</b> (100 000 transiciones).<small>Rompe la correlación entre pasos seguidos y reaprovecha la experiencia.</small></li>
+        <li><b>Red objetivo</b> θ⁻, copiada cada 1000 pasos.<small>Evita perseguir un objetivo que se mueve en cada actualización.</small></li>
+        <li><b>Double DQN.</b><small>La red online elige a′ y la red objetivo la evalúa: reduce la sobreestimación del max.</small></li>
+        <li><b>Retornos de n = 3 pasos</b> (entornos 2 y 3).<small>Versión «hacia delante» de las trazas de elegibilidad: la recompensa llega antes a los estados lejanos y es compatible con replay.</small></li>
+      </ul>
+    </div>
+    <div class="col" style="flex:.85">
+      <table>
+        <tr><th>Hiperparámetro</th><th class="n">Valor</th></tr>
+        <tr><td>γ</td><td class="n">0,99</td></tr>
+        <tr><td>Adam, tasa de aprendizaje</td><td class="n">5·10⁻⁴</td></tr>
+        <tr><td>Minibatch · pérdida</td><td class="n">64 · Huber</td></tr>
+        <tr><td>ε</td><td class="n">1 → 0,05 en el 50 %</td></tr>
+        <tr><td>n (retorno de n pasos)</td><td class="n">1 · 3 · 3</td></tr>
+        <tr><td>Pasos de entrenamiento</td><td class="n">60k · 300k · 500k</td></tr>
+        <tr><td>Máx. pasos por episodio</td><td class="n">1000</td></tr>
+      </table>
+      <p class="nota" style="margin-top:12px">Al acabar nos quedamos con los pesos de la <b>mejor validación</b> (100 posiciones), no con los últimos.</p>
+    </div>
+  </div>
+  <div class="num">7</div>
+</section>
+
+<!-- 8 -->
+<section class="s">
+  <div class="sec">Lo que no funcionó</div>
+  <h1>Tres errores que cambiaron el diseño</h1>
+  <div class="cuerpo">
+    <div class="col" style="flex:1.05; justify-content:center"><img src="figuras/fallidos.png"></div>
+    <div class="col" style="flex:.95">
+      <ul>
+        <li><b>Coste por paso −0,01:</b> los Q de todas las acciones quedaban casi empatados y la política greedy entraba en bucles. Con −0,1 se separan.</li>
+        <li><b>Shaping con γ = 0,99:</b> quedarse quieto lejos del objeto daba +(1 − γ)·d, más que el coste del paso. Aprendió a oscilar. Con γ = 1 en el shaping, una ida y vuelta suma 0.</li>
+        <li><b>Quedarse con los últimos pesos:</b> DQN oscila entre validaciones. Guardar el mejor punto: 88 % → 99 % (entorno 2: 87 % → 99 %).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="num">8</div>
+</section>
+
+<!-- 9 -->
+<section class="s">
+  <div class="sec">Entrenamiento</div>
+  <h1>Aprende primero a no chocar y después a terminar la tarea</h1>
+  <div style="height:350px"><img src="figuras/curvas.png" style="margin:0 auto; height:100%"></div>
+  <div class="tres" style="margin-top:22px">
+    <div><h3>Dos curvas distintas</h3><p>Naranja: episodios de entrenamiento, con exploración (ε). Azul: política greedy cada 5k–25k pasos, en 100 posiciones fijas.</p></div>
+    <div><h3>Entornos 2 y 3: ~100k pasos en 0 %</h3><p>Hasta que no encadena «coger + llevar + soltar» por casualidad, no hay éxito del que aprender.</p></div>
+    <div><h3>Inestabilidad</h3><p>En el entorno 1 la validación cae al 13 % y se recupera. Por eso guardamos la mejor (★).</p></div>
+  </div>
+  <div class="num">9</div>
+</section>
+
+<!-- 10 -->
+<section class="s">
+  <div class="sec">Evaluación · 1000 posiciones nuevas, política greedy</div>
+  <h1>Casi siempre termina, sin choques y casi por el camino más corto</h1>
+  <div class="cifras">
+    <div class="cifra"><div class="e">Entorno 1</div><div class="g">97,8 %</div><div class="p">éxito · 0 % choques<br>13,0 pasos · <b>+0,8</b> sobre el óptimo</div></div>
+    <div class="cifra"><div class="e">Entorno 2</div><div class="g">99,1 %</div><div class="p">éxito · 0 % choques<br>38,0 pasos · <b>+0,65</b> sobre el óptimo</div></div>
+    <div class="cifra"><div class="e">Entorno 3</div><div class="g">98,8 %</div><div class="p">éxito · 0,1 % choques<br>35,3 pasos · <b>+0,46</b> sobre el óptimo</div></div>
+  </div>
+  <div style="flex:1; min-height:0"><img src="figuras/pasos.png" style="margin:0 auto; height:100%"></div>
+  <p class="nota">Óptimo: camino más corto calculado con BFS sobre la rejilla de pasos de 0,25 m, desde la misma posición y con los mismos objetos.</p>
+  <div class="num">10</div>
+</section>
+
+<!-- 11 -->
+<section class="s">
+  <div class="sec">El agente en acción</div>
+  <h1>Recorridos de la política greedy</h1>
+  <div style="flex:1; min-height:0"><img src="figuras/trayectorias.png" style="margin:0 auto; height:100%"></div>
+  <p class="nota" style="margin-top:8px">Punto = inicio. En el entorno 3, los puntos grises son los objetos de cada episodio. Vídeos: <b>resultados/e1, e2 y e3/video.gif</b>.</p>
+  <div class="num">11</div>
+</section>
+
+<!-- 12 -->
+<section class="s">
+  <div class="sec">Conclusiones</div>
+  <h1>Lo que hemos aprendido</h1>
+  <div class="cuerpo">
+    <div class="col" style="flex:1.15">
+      <ul>
+        <li><b>Resultado:</b> 98–99 % de éxito en los tres entornos, sin choques y a menos de un paso del óptimo de media.</li>
+        <li><b>Dificultades:</b> la exploración (al azar nunca entrega), una recompensa mal escalada da bucles y la inestabilidad de DQN.</li>
+        <li><b>Los fallos que quedan</b> son bucles de 2 pasos, pegados a la pared de arriba o bajo una estantería, donde rodear por un lado o por el otro vale casi lo mismo.</li>
+        <li><b>Mejoras:</b> repetir con varias semillas, replay con prioridad, Dueling DQN y una regla anti-bucle en la evaluación.</li>
+      </ul>
+    </div>
+    <div class="col" style="flex:.85; justify-content:center"><img src="figuras/fallos_e1.png"></div>
+  </div>
+  <div class="num">12</div>
+</section>
+
+</body>
+</html>

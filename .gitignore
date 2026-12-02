@@ -5,3 +5,4 @@ runs/
 .env
 CLAUDE.local.md
 .claude/settings.local.json
+presentacion/datos.npz

@@ -25,3 +25,4 @@ Qué cambiamos para mejorar el entrenamiento, por qué y si funcionó. Lo actual
 | 2026-11-26 | Alejandro | 1, 2, 3 | Agentes actuales: e1 60k, e2 300k, e3 500k pasos (seed 0) | — | Éxito 99 % / 99 % / 97 % (100 pos.) | se queda | `agentes/README.md` |
 | 2026-11-27 | Marcos | todos | Integrar el código de Alejandro en el repo; su evaluación sustituye a la mía | Un solo código. Reevaluado en el Mac de Marcos: mismas cifras | 1000 pos. (s. 777): 97,8 % / 99,1 % / 98,8 % | se queda | `agentes/README.md` |
 | 2026-11-27 | Marcos | todos | SB3 queda instalado pero sin usar | El DQN propio ya funciona | — | acordar | `pyproject.toml` |
+| 2026-12-02 | Marcos | 2 | Evaluar `e3.pt` (entrenado con objetos aleatorios) en el entorno 2 | Ver si generaliza a objetos fijos | 99,2 % éxito, 0,5 % choques (1000 pos., s. 777); `e2.pt`: 99,1 % | pendiente | `presentacion/preguntas.md` |
