@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Proyecto final RL · Almacén · Grupo 2</title>
+<title>RL final project · Warehouse · Group 2</title>
 <style>
   @page { size: 1280px 720px; margin: 0; }
   :root {
@@ -62,21 +62,21 @@
 <!-- 1 -->
 <section class="s portada">
   <div class="barra"></div>
-  <h1>Un agente que coge y entrega<br>objetos en un almacén</h1>
-  <div class="sub">Proyecto final de Reinforcement Learning · DQN con ingeniería de características</div>
-  <div class="autores">Grupo 2 · Alejandro y Marcos<br>MUIINT · curso 2026/2027</div>
+  <h1>An agent that picks up and delivers<br>objects in a warehouse</h1>
+  <div class="sub">Reinforcement Learning final project · DQN with feature engineering</div>
+  <div class="autores">Group 2 · Marcos Morán and Alejandro Camahort<br>MUIINT · 2026/2027</div>
 </section>
 
 <!-- 2 -->
 <section class="s">
-  <div class="sec">El problema</div>
-  <h1>Tres entornos, de menos a más difícil</h1>
+  <div class="sec">The problem</div>
+  <h1>Three environments of increasing difficulty</h1>
   <div class="cuerpo" style="flex-direction:column; gap:18px">
     <div style="flex:1; min-height:0"><img src="figuras/almacen.png" style="margin:0 auto"></div>
     <div class="tres">
-      <div><h3>Acciones</h3><p>Arriba, abajo, izquierda, derecha (0,25 m), coger y soltar. Coger funciona a 0,8 m o menos del objeto.</p></div>
-      <div><h3>Fracaso</h3><p>Chocar con una pared o estantería, o soltar el objeto fuera de la zona verde. Las dos cosas terminan el episodio.</p></div>
-      <div><h3>Objetivo</h3><p>Coger (1) o entregar (2 y 3) en el menor número de pasos. Al azar: 10 % coge y <b>0 % entrega</b>.</p></div>
+      <div><h3>Actions</h3><p>Up, down, left, right (0.25 m), pick and drop. Picking works when the object is within 0.8 m.</p></div>
+      <div><h3>Failure</h3><p>Hitting a wall or a shelf, or dropping the object outside the green zone. Both end the episode.</p></div>
+      <div><h3>Goal</h3><p>Pick up (1) or deliver (2 and 3) in as few steps as possible. Random policy: 10 % pick-ups and <b>0 % deliveries</b>.</p></div>
     </div>
   </div>
   <div class="num">2</div>
@@ -84,48 +84,48 @@
 
 <!-- 3 -->
 <section class="s">
-  <div class="sec">Sesión 1 · resumen</div>
-  <h1>De la sesión 1 nos llevamos tres lecciones</h1>
+  <div class="sec">Session 1 · summary</div>
+  <h1>Three lessons we brought from session 1</h1>
   <div class="cuerpo">
     <div class="col" style="flex:1.05">
       <ul>
-        <li>Navegación con <b>tile coding</b> + SARSA y Q-learning semigradiente.<small>Mejor: SARSA, tiles 8×8 y 16 tilings → 1000/1000 llegadas sin choques.</small></li>
-        <li>El tamaño del tile importa más que el número de tilings.<small>Tiles grandes: el valor «salta» las estanterías. Pequeños: no da tiempo a propagarlo.</small></li>
-        <li>Choque −100 y paso −1.<small>Si chocar cuesta poco, al agente le sale más barato estrellarse que llegar.</small></li>
-        <li>Los fallos eran <b>bucles</b>, no choques.<small>Por eso validamos con muchas posiciones y una política greedy.</small></li>
+        <li>Navigation with <b>tile coding</b> + semi-gradient SARSA and Q-learning.<small>Best: SARSA, 8×8 tiles and 16 tilings → 1000/1000 arrivals, no collisions.</small></li>
+        <li>Tile size matters more than the number of tilings.<small>Large tiles: the value “jumps” across shelves. Small tiles: no time to propagate it.</small></li>
+        <li>Collision −100, step −1.<small>If crashing is cheap, crashing is better than reaching the goal from far away.</small></li>
+        <li>Failures were <b>loops</b>, not collisions.<small>That is why we validate with many positions and a greedy policy.</small></li>
       </ul>
     </div>
-    <div class="col" style="flex:.95; justify-content:center"><img src="../sesion1/claude/figuras/sarsa_v1_mapa.png"><p class="nota">Primera versión de SARSA (75 %): política y valores. Los bucles se concentraban abajo, lejos del objetivo.</p></div>
+    <div class="col" style="flex:.95; justify-content:center"><img src="figuras/sesion1.png"><p class="nota">Submitted SARSA agent: arrows show the greedy action. The value is lowest at the bottom, the area farthest from the goal, where the first versions got stuck in loops.</p></div>
   </div>
   <div class="num">3</div>
 </section>
 
 <!-- 4 -->
 <section class="s">
-  <div class="sec">Metodología</div>
-  <h1>Un mismo algoritmo para los tres entornos, entrenado por orden</h1>
+  <div class="sec">Methodology</div>
+  <h1>One algorithm for all three environments, trained in order</h1>
   <div class="tubo">
-    <div class="caja"><div class="t">Observación</div><div class="v">11 números</div><div class="d">posición del agente y de los 3 objetos, lleva objeto</div></div>
+    <div class="caja"><div class="t">Observation</div><div class="v">11 numbers</div><div class="d">agent and object positions, carrying flag</div></div>
     <div class="flecha">→</div>
-    <div class="caja dest"><div class="t">Estado x(s)</div><div class="v">15 características</div><div class="d">diseñadas a mano; sin imagen</div></div>
+    <div class="caja dest"><div class="t">State x(s)</div><div class="v">15 features</div><div class="d">hand-crafted; no image</div></div>
     <div class="flecha">→</div>
-    <div class="caja"><div class="t">Red neuronal</div><div class="v">15 → 128 → 128 → 6</div><div class="d">aproxima q̂(s, a) para cada acción</div></div>
+    <div class="caja"><div class="t">Neural network</div><div class="v">15 → 128 → 128 → 6</div><div class="d">approximates q̂(s, a) for every action</div></div>
     <div class="flecha">→</div>
-    <div class="caja"><div class="t">Política</div><div class="v">ε-greedy</div><div class="d">al evaluar: greedy (ε = 0)</div></div>
+    <div class="caja"><div class="t">Policy</div><div class="v">ε-greedy</div><div class="d">evaluation: greedy (ε = 0)</div></div>
     <div class="flecha">→</div>
-    <div class="caja dest"><div class="t">Recompensa</div><div class="v">una por entorno</div><div class="d">terminal + coste por paso + shaping</div></div>
+    <div class="caja dest"><div class="t">Reward</div><div class="v">one per environment</div><div class="d">terminal + step cost + shaping</div></div>
   </div>
   <div class="cuerpo">
     <div class="col" style="flex:1">
       <ul>
-        <li><b>Orden 1 → 2 → 3:</b> lo que funciona en un entorno es el punto de partida del siguiente.</li>
-        <li><b>Un único agente por entorno:</b> la misma red decide cuándo ir al objeto, cuándo cogerlo y cuándo soltarlo.</li>
+        <li><b>Order 1 → 2 → 3:</b> what works in one environment is the starting point for the next.</li>
+        <li><b>A single agent per environment:</b> the same network decides when to go, pick and drop.</li>
       </ul>
     </div>
     <div class="col" style="flex:1">
       <ul>
-        <li><b>Un cambio cada vez:</b> se valida con la política greedy y se apunta en el cuaderno, también cuando falla.</li>
-        <li><b>Evaluación final</b> en posiciones que no se usan durante el entrenamiento.</li>
+        <li><b>One change at a time:</b> validated with the greedy policy and logged in the lab notebook, even when it fails.</li>
+        <li><b>Final evaluation</b> on start positions never used during training.</li>
       </ul>
     </div>
   </div>
@@ -134,20 +134,20 @@
 
 <!-- 5 -->
 <section class="s">
-  <div class="sec">MDP · estado</div>
-  <h1>El estado describe la tarea desde el punto de vista del agente</h1>
+  <div class="sec">MDP · state</div>
+  <h1>The state describes the task from the agent’s point of view</h1>
   <div class="cuerpo">
     <div class="col" style="flex:1.15">
       <table>
-        <tr><th>Características</th><th class="n">Nº</th><th>Para qué sirven</th></tr>
-        <tr><td>Posición (x, y) / 10</td><td class="n">2</td><td>Dónde está</td></tr>
-        <tr><td>Lleva objeto</td><td class="n">1</td><td>En qué fase de la tarea está</td></tr>
-        <tr><td><b>Vector y distancia al objetivo</b></td><td class="n">3</td><td>Objeto más cercano o, si lo lleva, la zona de entrega</td></tr>
-        <tr><td>¿Puede coger? · ¿Está en la zona?</td><td class="n">2</td><td>Cuándo coger y cuándo soltar</td></tr>
-        <tr><td>4 rayos de espacio libre</td><td class="n">4</td><td>Evitar paredes y estanterías</td></tr>
-        <tr><td>Distancia a cada objeto</td><td class="n">3</td><td>Elegir el objeto</td></tr>
+        <tr><th>Features</th><th class="n">#</th><th>What for</th></tr>
+        <tr><td>Position (x, y) / 10</td><td class="n">2</td><td>Where it is</td></tr>
+        <tr><td>Carrying an object</td><td class="n">1</td><td>Which phase of the task</td></tr>
+        <tr><td><b>Vector and distance to target</b></td><td class="n">3</td><td>Nearest object or, when carrying, the delivery zone</td></tr>
+        <tr><td>Can pick? · In zone?</td><td class="n">2</td><td>When to pick and when to drop</td></tr>
+        <tr><td>4 free-space rays</td><td class="n">4</td><td>Avoid walls and shelves</td></tr>
+        <tr><td>Distance to each object</td><td class="n">3</td><td>Choose the object</td></tr>
       </table>
-      <p class="nota" style="margin-top:14px">Todo normalizado a [−1, 1]. El <b>vector relativo</b> al objetivo es lo que permite generalizar en el entorno 3: aunque el objeto cambie de sitio, «ir hacia él» significa lo mismo.</p>
+      <p class="nota" style="margin-top:14px">All scaled to roughly [−1, 1]. The <b>relative vector</b> to the target is what makes environment 3 generalise: wherever the object is, “move towards it” looks the same.</p>
     </div>
     <div class="col" style="flex:.85; justify-content:center"><img src="figuras/caracteristicas.png"></div>
   </div>
@@ -156,20 +156,20 @@
 
 <!-- 6 -->
 <section class="s">
-  <div class="sec">MDP · recompensa</div>
-  <h1>Recompensa: premiar el final, cobrar cada paso y orientar con un potencial</h1>
+  <div class="sec">MDP · reward</div>
+  <h1>Reward: pay at the end, charge every step, guide with a potential</h1>
   <div class="cuerpo">
     <div class="col" style="flex:1.1">
       <table>
-        <tr><th>Evento</th><th class="n">Entorno 1</th><th class="n">Entornos 2 y 3</th></tr>
-        <tr><td>Coger</td><td class="n pos">+10 (fin)</td><td class="n pos">+1</td></tr>
-        <tr><td>Entregar en la zona</td><td class="n">—</td><td class="n pos">+10 (fin)</td></tr>
-        <tr><td>Chocar · soltar fuera</td><td class="n neg">−10</td><td class="n neg">−10</td></tr>
-        <tr><td>Cada paso</td><td class="n neg">−0,1</td><td class="n neg">−0,1</td></tr>
-        <tr><td>Coger o soltar sin efecto</td><td class="n neg">−0,1 extra</td><td class="n neg">−0,1 extra</td></tr>
-        <tr><td>Shaping F = Φ(s′) − Φ(s)</td><td class="n">Φ = −dist. al objeto</td><td class="n">Φ = −dist. restante</td></tr>
+        <tr><th>Event</th><th class="n">Env 1</th><th class="n">Env 2 and 3</th></tr>
+        <tr><td>Pick up</td><td class="n pos">+10 (end)</td><td class="n pos">+1</td></tr>
+        <tr><td>Deliver in the zone</td><td class="n">—</td><td class="n pos">+10 (end)</td></tr>
+        <tr><td>Collision · drop outside</td><td class="n neg">−10</td><td class="n neg">−10</td></tr>
+        <tr><td>Every step</td><td class="n neg">−0.1</td><td class="n neg">−0.1</td></tr>
+        <tr><td>Pick or drop with no effect</td><td class="n neg">−0.1 extra</td><td class="n neg">−0.1 extra</td></tr>
+        <tr><td>Shaping F = Φ(s′) − Φ(s)</td><td class="n">Φ = −dist. to object</td><td class="n">Φ = −remaining dist.</td></tr>
       </table>
-      <p class="nota" style="margin-top:14px"><b>Shaping basado en potencial</b> (Ng et al., 1999): cada paso que acerca suma ≈ +0,25 y cada paso que aleja resta lo mismo. Como es una diferencia de potenciales, una ida y vuelta suma 0: <b>dar vueltas no da puntos</b>.</p>
+      <p class="nota" style="margin-top:14px"><b>Potential-based shaping</b> (Ng et al., 1999): a step closer adds ≈ +0.25 and a step away subtracts the same. Since it is a difference of potentials, a round trip adds 0: <b>going in circles earns nothing</b>.</p>
     </div>
     <div class="col" style="flex:.9; justify-content:center"><img src="figuras/potencial.png"></div>
   </div>
@@ -178,29 +178,29 @@
 
 <!-- 7 -->
 <section class="s">
-  <div class="sec">Algoritmo</div>
-  <h1>Deep Q-Network implementado por nosotros, con tres mejoras vistas en clase</h1>
+  <div class="sec">Algorithm</div>
+  <h1>Our own Deep Q-Network, with three improvements seen in class</h1>
   <div class="cuerpo">
     <div class="col" style="flex:1">
       <ul>
-        <li><b>Experience replay</b> (100 000 transiciones).<small>Rompe la correlación entre pasos seguidos y reaprovecha la experiencia.</small></li>
-        <li><b>Red objetivo</b> θ⁻, copiada cada 1000 pasos.<small>Evita perseguir un objetivo que se mueve en cada actualización.</small></li>
-        <li><b>Double DQN.</b><small>La red online elige a′ y la red objetivo la evalúa: reduce la sobreestimación del max.</small></li>
-        <li><b>Retornos de n = 3 pasos</b> (entornos 2 y 3).<small>Versión «hacia delante» de las trazas de elegibilidad: la recompensa llega antes a los estados lejanos y es compatible con replay.</small></li>
+        <li><b>Experience replay</b> (100,000 transitions).<small>Breaks the correlation between consecutive steps and reuses experience.</small></li>
+        <li><b>Target network</b> θ⁻, copied every 1000 steps.<small>Avoids chasing a target that moves with every update.</small></li>
+        <li><b>Double DQN.</b><small>The online network picks a′, the target network evaluates it: less overestimation from the max.</small></li>
+        <li><b>3-step returns</b> (env 2 and 3).<small>Forward view of eligibility traces: the reward reaches distant states sooner, and it works with replay.</small></li>
       </ul>
     </div>
     <div class="col" style="flex:.85">
       <table>
-        <tr><th>Hiperparámetro</th><th class="n">Valor</th></tr>
-        <tr><td>γ</td><td class="n">0,99</td></tr>
-        <tr><td>Adam, tasa de aprendizaje</td><td class="n">5·10⁻⁴</td></tr>
-        <tr><td>Minibatch · pérdida</td><td class="n">64 · Huber</td></tr>
-        <tr><td>ε</td><td class="n">1 → 0,05 en el 50 %</td></tr>
-        <tr><td>n (retorno de n pasos)</td><td class="n">1 · 3 · 3</td></tr>
-        <tr><td>Pasos de entrenamiento</td><td class="n">60k · 300k · 500k</td></tr>
-        <tr><td>Máx. pasos por episodio</td><td class="n">1000</td></tr>
+        <tr><th>Hyperparameter</th><th class="n">Value</th></tr>
+        <tr><td>γ</td><td class="n">0.99</td></tr>
+        <tr><td>Adam learning rate</td><td class="n">5·10⁻⁴</td></tr>
+        <tr><td>Minibatch · loss</td><td class="n">64 · Huber</td></tr>
+        <tr><td>ε</td><td class="n">1 → 0.05 over 50 %</td></tr>
+        <tr><td>n (n-step return)</td><td class="n">1 · 3 · 3</td></tr>
+        <tr><td>Training steps</td><td class="n">60k · 300k · 500k</td></tr>
+        <tr><td>Max steps per episode</td><td class="n">1000</td></tr>
       </table>
-      <p class="nota" style="margin-top:12px">Al acabar nos quedamos con los pesos de la <b>mejor validación</b> (100 posiciones), no con los últimos.</p>
+      <p class="nota" style="margin-top:12px">At the end we keep the weights of the <b>best validation</b> (100 positions), not the last ones.</p>
     </div>
   </div>
   <div class="num">7</div>
@@ -208,15 +208,15 @@
 
 <!-- 8 -->
 <section class="s">
-  <div class="sec">Lo que no funcionó</div>
-  <h1>Tres errores que cambiaron el diseño</h1>
+  <div class="sec">What did not work</div>
+  <h1>Three mistakes that shaped the final design</h1>
   <div class="cuerpo">
     <div class="col" style="flex:1.05; justify-content:center"><img src="figuras/fallidos.png"></div>
     <div class="col" style="flex:.95">
       <ul>
-        <li><b>Coste por paso −0,01:</b> los Q de todas las acciones quedaban casi empatados y la política greedy entraba en bucles. Con −0,1 se separan.</li>
-        <li><b>Shaping con γ = 0,99:</b> quedarse quieto lejos del objeto daba +(1 − γ)·d, más que el coste del paso. Aprendió a oscilar. Con γ = 1 en el shaping, una ida y vuelta suma 0.</li>
-        <li><b>Quedarse con los últimos pesos:</b> DQN oscila entre validaciones. Guardar el mejor punto: 88 % → 99 % (entorno 2: 87 % → 99 %).</li>
+        <li><b>Step cost −0.01:</b> the Q-values of all actions were almost tied and the greedy policy got stuck in loops. With −0.1 they separate.</li>
+        <li><b>Shaping with γ = 0.99:</b> staying away from the object earned +(1 − γ)·d, more than the step cost. It learned to oscillate. With γ = 1 in the shaping, a round trip adds 0.</li>
+        <li><b>Keeping the last weights:</b> DQN oscillates between validations. Keeping the best checkpoint: 88 % → 99 % (env 2: 87 % → 99 %).</li>
       </ul>
     </div>
   </div>
@@ -225,51 +225,51 @@
 
 <!-- 9 -->
 <section class="s">
-  <div class="sec">Entrenamiento</div>
-  <h1>Aprende primero a no chocar y después a terminar la tarea</h1>
+  <div class="sec">Training</div>
+  <h1>First it learns not to crash, then to finish the task</h1>
   <div style="height:350px"><img src="figuras/curvas.png" style="margin:0 auto; height:100%"></div>
   <div class="tres" style="margin-top:22px">
-    <div><h3>Dos curvas distintas</h3><p>Naranja: episodios de entrenamiento, con exploración (ε). Azul: política greedy cada 5k–25k pasos, en 100 posiciones fijas.</p></div>
-    <div><h3>Entornos 2 y 3: ~100k pasos en 0 %</h3><p>Hasta que no encadena «coger + llevar + soltar» por casualidad, no hay éxito del que aprender.</p></div>
-    <div><h3>Inestabilidad</h3><p>En el entorno 1 la validación cae al 13 % y se recupera. Por eso guardamos la mejor (★).</p></div>
+    <div><h3>Two different curves</h3><p>Orange: training episodes, with exploration (ε). Blue: greedy policy every 5k–25k steps, on 100 fixed positions.</p></div>
+    <div><h3>Env 2 and 3: ~100k steps at 0 %</h3><p>Until it chains “pick + carry + drop” by chance, there is no success to learn from.</p></div>
+    <div><h3>Instability</h3><p>In env 1 validation drops to 13 % and recovers. That is why we keep the best weights (★).</p></div>
   </div>
   <div class="num">9</div>
 </section>
 
 <!-- 10 -->
 <section class="s">
-  <div class="sec">Evaluación · 1000 posiciones nuevas, política greedy</div>
-  <h1>Casi siempre termina, sin choques y casi por el camino más corto</h1>
+  <div class="sec">Evaluation · 1000 unseen start positions, greedy policy</div>
+  <h1>It almost always finishes, without collisions, close to the shortest path</h1>
   <div class="cifras">
-    <div class="cifra"><div class="e">Entorno 1</div><div class="g">97,8 %</div><div class="p">éxito · 0 % choques<br>13,0 pasos · <b>+0,8</b> sobre el óptimo</div></div>
-    <div class="cifra"><div class="e">Entorno 2</div><div class="g">99,1 %</div><div class="p">éxito · 0 % choques<br>38,0 pasos · <b>+0,65</b> sobre el óptimo</div></div>
-    <div class="cifra"><div class="e">Entorno 3</div><div class="g">98,8 %</div><div class="p">éxito · 0,1 % choques<br>35,3 pasos · <b>+0,46</b> sobre el óptimo</div></div>
+    <div class="cifra"><div class="e">Env 1</div><div class="g">97.8 %</div><div class="p">success · 0 % collisions<br>13.0 steps · <b>+0.8</b> over optimal</div></div>
+    <div class="cifra"><div class="e">Env 2</div><div class="g">99.1 %</div><div class="p">success · 0 % collisions<br>38.0 steps · <b>+0.65</b> over optimal</div></div>
+    <div class="cifra"><div class="e">Env 3</div><div class="g">98.8 %</div><div class="p">success · 0.1 % collisions<br>35.3 steps · <b>+0.46</b> over optimal</div></div>
   </div>
   <div style="flex:1; min-height:0"><img src="figuras/pasos.png" style="margin:0 auto; height:100%"></div>
-  <p class="nota">Óptimo: camino más corto calculado con BFS sobre la rejilla de pasos de 0,25 m, desde la misma posición y con los mismos objetos.</p>
+  <p class="nota">Optimal: shortest path computed with BFS on the 0.25 m step grid, from the same start position and with the same objects.</p>
   <div class="num">10</div>
 </section>
 
 <!-- 11 -->
 <section class="s">
-  <div class="sec">El agente en acción</div>
-  <h1>Recorridos de la política greedy</h1>
+  <div class="sec">The agent in action</div>
+  <h1>Greedy policy trajectories</h1>
   <div style="flex:1; min-height:0"><img src="figuras/trayectorias.png" style="margin:0 auto; height:100%"></div>
-  <p class="nota" style="margin-top:8px">Punto = inicio. En el entorno 3, los puntos grises son los objetos de cada episodio. Vídeos: <b>resultados/e1, e2 y e3/video.gif</b>.</p>
+  <p class="nota" style="margin-top:8px">Dot = start. In env 3, grey dots are the objects of each episode. Videos: <b>resultados/e1, e2 and e3/video.gif</b>.</p>
   <div class="num">11</div>
 </section>
 
 <!-- 12 -->
 <section class="s">
-  <div class="sec">Conclusiones</div>
-  <h1>Lo que hemos aprendido</h1>
+  <div class="sec">Conclusions</div>
+  <h1>What we learned</h1>
   <div class="cuerpo">
     <div class="col" style="flex:1.15">
       <ul>
-        <li><b>Resultado:</b> 98–99 % de éxito en los tres entornos, sin choques y a menos de un paso del óptimo de media.</li>
-        <li><b>Dificultades:</b> la exploración (al azar nunca entrega), una recompensa mal escalada da bucles y la inestabilidad de DQN.</li>
-        <li><b>Los fallos que quedan</b> son bucles de 2 pasos, pegados a la pared de arriba o bajo una estantería, donde rodear por un lado o por el otro vale casi lo mismo.</li>
-        <li><b>Mejoras:</b> repetir con varias semillas, replay con prioridad, Dueling DQN y una regla anti-bucle en la evaluación.</li>
+        <li><b>Result:</b> 98–99 % success in all three environments, no collisions and less than one step above optimal on average.</li>
+        <li><b>Difficulties:</b> exploration (a random agent never delivers), a badly scaled reward causes loops, and DQN instability.</li>
+        <li><b>Remaining failures</b> are 2-step loops, next to the top wall or below a shelf, where going around either side is worth almost the same.</li>
+        <li><b>Improvements:</b> several seeds, prioritised replay, Dueling DQN and an anti-loop rule at evaluation.</li>
       </ul>
     </div>
     <div class="col" style="flex:.85; justify-content:center"><img src="figuras/fallos_e1.png"></div>

@@ -1,6 +1,7 @@
 # Guion de la presentación (máx. 8 min)
 
-Diapositivas: `presentacion.pdf`. Tiempos orientativos: suman ~7 min 40 s.
+Grupo 2: Marcos Morán y Alejandro Camahort. Diapositivas en inglés (`presentacion.pdf`); se presenta en español.
+Tiempos orientativos: suman ~7 min 40 s.
 Reparto propuesto: **Marcos 1–6** (problema y MDP) y **Alejandro 7–12** (algoritmo y resultados). Así hablamos 4 min cada uno.
 Si vamos justos de tiempo, la diapositiva 3 (sesión 1) es opcional: se pasa en 10 s.
 
@@ -16,7 +17,7 @@ Si vamos justos de tiempo, la diapositiva 3 (sesión 1) es opcional: se pasa en 
 - Dato clave: un agente al azar coge un objeto el 10 % de las veces, pero **no entrega nunca**. Explorar es lo difícil.
 
 **3 · Sesión 1 (30 s, opcional)**
-- Con tile coding, SARSA llegaba 1000/1000.
+- Con tile coding, SARSA llegaba 1000/1000. En el mapa, las flechas son la política y el color, el valor: lo oscuro, abajo, es lo más lejano a la meta.
 - Nos llevamos tres lecciones: el tamaño del tile manda, el choque tiene que costar mucho y los fallos son bucles. Por eso validamos siempre con la política greedy y en muchas posiciones.
 
 **4 · Metodología (40 s)**

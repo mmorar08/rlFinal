@@ -1,6 +1,6 @@
 # Preguntas sobre la presentación
 
-Solo cosas que aparecen en las diapositivas. Cifras comprobadas ejecutando el código (`presentacion/datos.py`).
+Solo cosas que aparecen en las diapositivas. Las diapositivas están en inglés; las respuestas, en español, con el término inglés entre paréntesis cuando conviene saberlo. Cifras comprobadas ejecutando el código (`presentacion/datos.py`).
 
 ## Diapositiva 2 · El problema
 
@@ -16,7 +16,7 @@ Posición del agente (2), posición de los 3 objetos (6), si lleva objeto, si ha
 ## Diapositiva 3 · Sesión 1
 
 **¿Qué muestra el mapa?**
-Es la primera versión de SARSA con tile coding. El color es max_a q̂(s, a): amarillo cerca del objetivo (≈ 0) y morado lejos (≈ −40). Las flechas son la política greedy. Las cruces rojas son posiciones desde las que no llegaba, casi todas abajo, lejos del objetivo, donde el valor aún no se había propagado. Esa versión llegaba en el 75 % de los casos; la final, en 1000/1000.
+Es el agente SARSA que entregamos (tiles 8×8, 16 tilings), que llega 1000/1000. El color es max_a q̂(s, a), el valor del estado según el agente: claro cerca de la meta (≈ 0) y oscuro lejos. Las flechas son la acción greedy en cada punto: todas acaban llevando a la meta y rodean las estanterías. Lo más oscuro está abajo, la zona más alejada, que es donde las primeras versiones entraban en bucle porque el valor aún no se había propagado. Llega a unos −75 en algunos puntos, menos que el −45 teórico de un camino largo: es error de aproximación del tile coding, que mezcla valores de puntos cercanos, incluidos los de al lado de una pared.
 
 **¿Por qué choque −100?**
 Con paso −1 y γ = 0,99, el retorno de un camino largo ronda −45. Si chocar costara menos, por ejemplo −5, desde lejos le compensaría estrellarse. −100 = −1/(1 − γ) es peor que cualquier camino.
