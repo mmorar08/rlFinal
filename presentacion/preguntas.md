@@ -70,7 +70,7 @@ La distancia que puede avanzar el centro del agente en esa dirección antes de t
 Las redes aprenden peor si las entradas tienen escalas muy distintas: posiciones de 0 a 10 frente a indicadores de 0 a 1. Dividimos para que todo quede más o menos en [−1, 1].
 
 **¿Para qué sirve «¿puede coger?» si ya está la distancia?**
-Hace explícito el umbral de 0,8 m. Sin esa característica, la red tendría que aprender el corte exacto a partir de la distancia, y justo en ese borde es donde aparecen los bucles (ver la diapositiva 13).
+Hace explícito el umbral de 0,8 m. Sin esa característica, la red tendría que aprender el corte exacto a partir de la distancia, y justo en ese borde es donde aparecen los bucles (ver la diapositiva 14).
 
 ## Diapositiva 7 · Recompensa
 
@@ -198,7 +198,15 @@ Porque solo tiene 4 movimientos (arriba, abajo, izquierda y derecha). Cualquier 
 **¿Siempre va al objeto más cercano?**
 Las características apuntan al objeto más cercano en línea recta, pero la red puede elegir otro si el camino es mejor, porque también recibe la distancia a cada objeto.
 
-## Diapositiva 13 · Conclusiones y fallos
+## Diapositiva 13 · Vídeos
+
+**¿Cómo se han grabado los vídeos?**
+Con `grabar_videos.py`: carga los pesos de cada entorno y juega 4 episodios seguidos con la política greedy (ε = 0), desde posiciones de la evaluación. Guarda el render del entorno como GIF; cada fotograma lleva el número de episodio, el paso y el evento. No aprende mientras graba.
+
+**¿Por qué solo 4 episodios por entorno?**
+Por tiempo: la presentación dura 8 minutos. La diapositiva anterior enseña varias trayectorias a la vez y la tabla de evaluación resume los 1000 episodios.
+
+## Diapositiva 14 · Conclusiones y fallos
 
 **¿Qué es un «bucle de 2 pasos»? Un ejemplo.**
 Desde (2,59; 0,91), en el entorno 1, sube hasta y = 2,41 y oscila entre y = 2,16 y 2,41 hasta agotar los 500 pasos. En y = 2,41 está a 0,83 m del objeto 1: le faltan 3 cm para poder coger. La política greedy es determinista: si en A la mejor acción lleva a B y en B la mejor lleva a A, se queda ahí para siempre. Pasa donde la red estima mal por poco (junto al umbral de 0,8 m), o donde dos opciones valen casi lo mismo. Por ejemplo, bajo la estantería 2 en (5,1; 0,5), rodearla por la izquierda o por la derecha cuesta casi igual, y oscila izquierda–derecha.

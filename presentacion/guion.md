@@ -1,8 +1,8 @@
 # Guion de la presentación (máx. 8 min)
 
 Grupo 2: Marcos Morán y Alejandro Camahort. Las diapositivas están en inglés (`presentacion.pdf`) y se presenta en español.
-Los tiempos son orientativos y suman unos 7 min 45 s. Las diapositivas siguen los apartados de la guía: introducción, sesión 1, metodología, MDP e hiperparámetros, entrenamiento, evaluación y conclusiones.
-Reparto propuesto: **Marcos 1–7** (problema, sesión 1 y MDP) y **Alejandro 8–13** (algoritmo y resultados), unos 3 min 55 s cada uno.
+Los tiempos son orientativos y suman unos 7 min 50 s. Las diapositivas siguen los apartados de la guía: introducción, sesión 1, metodología, MDP e hiperparámetros, entrenamiento, evaluación y conclusiones.
+Reparto propuesto: **Marcos 1–7** (problema, sesión 1 y MDP) y **Alejandro 8–14** (algoritmo y resultados), unos 3 min 50 s y 4 min.
 Si vamos justos de tiempo, la diapositiva 3 (sesión 1) es opcional y se pasa en 10 s.
 
 ---
@@ -16,7 +16,7 @@ Si vamos justos de tiempo, la diapositiva 3 (sesión 1) es opcional y se pasa en
 - Si choca o suelta fuera de la zona, el episodio termina en fracaso. Hay que acabar en el menor número de pasos.
 - Dato clave: un agente que actúa al azar coge un objeto el 10 % de las veces, pero **no entrega nunca**. Lo difícil es explorar.
 
-**3 · Sesión 1 (35 s, opcional)**
+**3 · Sesión 1 (30 s, opcional)**
 - Izquierda: el MDP era (x, y) con tile coding, 4 acciones, −1 por paso y −100 por choque. En la tabla están los hiperparámetros de SARSA y de Q-learning.
 - Derecha: las curvas de validación. Los dos llegan casi al 100 %: en 1000 posiciones, SARSA un 100 % con 24 pasos de media y Q-learning un 99,7 % con 23,1.
 - Nos llevamos dos lecciones: el choque tiene que costar más que cualquier camino y los fallos son bucles. Por eso validamos siempre con la política greedy y en muchas posiciones.
@@ -60,11 +60,14 @@ Si vamos justos de tiempo, la diapositiva 3 (sesión 1) es opcional y se pasa en
 - Éxito del 97,8 %, 99,1 % y 98,8 %, con un solo choque en 3000 episodios. El resto son bucles cortados a los 500 pasos; por eso la longitud media sube y la recompensa media es 10–15.
 - Lo comparamos con el camino más corto calculado por BFS: de media sobra menos de un paso. La barra lo enseña: en el entorno 3, el 77 % de los episodios son exactamente óptimos.
 
-**12 · El agente en acción (25 s + GIF)**
+**12 · Trayectorias (15 s)**
 - En azul va a por el objeto y en naranja lo lleva a la zona. Va por el camino más directo y rodea las estanterías.
-- Si podemos, poner `resultados/e3/video.gif`.
 
-**13 · Conclusiones (35 s)**
+**13 · Vídeos (25 s)**
+- Los tres GIF se reproducen solos en el PowerPoint (`presentacion.pptx`); en el PDF solo se ve el primer fotograma.
+- Comentar uno mientras se mueve: en el 3, los objetos están en otro sitio y aun así va directo al más cómodo, lo coge y lo suelta en la zona.
+
+**14 · Conclusiones (35 s)**
 - Resultados: 98–99 % en los tres entornos, a menos de un paso del óptimo. El agente del entorno 3 resuelve el 2 sin reentrenar.
 - Dificultades: la exploración, la escala de la recompensa y la inestabilidad de DQN.
 - Mejoras: el 1–2 % que falla son bucles de 2 pasos (las cruces del mapa). Se podrían probar varias semillas, replay con prioridad, Dueling y una regla anti-bucle.
