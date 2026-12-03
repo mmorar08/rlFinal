@@ -7,7 +7,7 @@ Uso:
 
 Guarda ``resultados/e<N>/video.gif`` con varios episodios seguidos, partiendo
 de posiciones de la evaluación (``posiciones_aleatorias``). Cada fotograma
-lleva el número de episodio, el paso y el evento.
+lleva el número de episodio, el paso y el evento (en inglés, como las diapositivas).
 """
 
 from __future__ import annotations
@@ -26,6 +26,10 @@ from dqn import AgenteDQN  # noqa: E402
 from env import ENTORNOS, WarehouseEnv  # noqa: E402
 from evaluacion import posiciones_aleatorias  # noqa: E402
 
+# títulos de los fotogramas en inglés, como las diapositivas
+EVENTOS = {"movimiento": "move", "choque": "collision", "recogida": "pick up",
+           "entrega": "delivery", "entrega_fallida": "drop outside", "sin_efecto": "no effect"}
+
 
 def graba(agente, entorno, episodios, max_pasos=200, seed=1):
     env = WarehouseEnv(**ENTORNOS[entorno], recompensa=lambda *_: 0.0,
@@ -35,14 +39,14 @@ def graba(agente, entorno, episodios, max_pasos=200, seed=1):
     for k, posicion in enumerate(posiciones_aleatorias(episodios, seed=seed)):
         obs, _ = env.reset(options={"posicion": posicion})
         env.render()
-        env._ax.set_title(f"Entorno {entorno} · episodio {k + 1} · paso 0")
+        env._ax.set_title(f"Env {entorno} · episode {k + 1} · step 0")
         fotogramas.append(_captura(env))
         while True:
             obs, _, terminated, truncated, info = env.step(
                 agente.accion_greedy(caracteristicas(obs)))
             env.render()
-            env._ax.set_title(f"Entorno {entorno} · episodio {k + 1} · "
-                              f"paso {env.steps} · {info['evento']}")
+            env._ax.set_title(f"Env {entorno} · episode {k + 1} · "
+                              f"step {env.steps} · {EVENTOS[info['evento']]}")
             fotogramas.append(_captura(env))
             if terminated or truncated:
                 break
