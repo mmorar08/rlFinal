@@ -47,3 +47,23 @@ ax.set_xticks([]), ax.set_yticks([])
 ax.set_title("Session 1 · SARSA (8×8 tiles, 16 tilings): value and greedy policy", loc="left",
              fontsize=12, fontweight="bold")
 fig.savefig(Path(__file__).with_name("figuras") / "sesion1.png", dpi=200, bbox_inches="tight", facecolor="white")
+
+
+# Curvas de validación de la sesión 1 (de los logs del entrenamiento entregado) -------------
+import re  # noqa: E402
+
+fig, ax = plt.subplots(figsize=(7, 4.2))
+for nombre, color, etiqueta in (("sarsa", "#2a78d6", "SARSA (8×8 tiles, 16 tilings)"),
+                                ("q", "#eb6834", "Q-learning (8×8 tiles, 8 tilings)")):
+    texto = (S1 / f"entrega/log_{nombre}.txt").read_text(encoding="utf-8", errors="ignore")
+    puntos = re.findall(r"^\s*(\d+):\s+([\d.]+)%", texto, flags=re.M)
+    ep, ok = zip(*[(int(a), float(b)) for a, b in puntos])
+    ax.plot(ep, ok, color=color, lw=2, marker="o", ms=4, label=etiqueta)
+ax.set_xlabel("training episodes"), ax.set_ylabel("greedy validation success")
+ax.set_ylim(0, 105), ax.set_yticks([0, 25, 50, 75, 100], ["0 %", "25 %", "50 %", "75 %", "100 %"])
+ax.yaxis.grid(True, color="#e6e5e0"), ax.set_axisbelow(True)
+for s in ("top", "right"):
+    ax.spines[s].set_visible(False)
+ax.legend(frameon=False, loc="lower right", fontsize=11)
+ax.set_title("Session 1 · learning curves (100 validation positions)", loc="left", fontsize=12, fontweight="bold")
+fig.savefig(Path(__file__).with_name("figuras") / "sesion1_curvas.png", dpi=200, bbox_inches="tight", facecolor="white")
