@@ -2,7 +2,7 @@
 
 Grupo 2: Marcos Morán y Alejandro Camahort. Las diapositivas están en inglés (`presentacion.pdf`) y se presenta en español.
 Los tiempos son orientativos y suman unos 7 min 20 s. Las diapositivas siguen los apartados de la guía: introducción, metodología, MDP e hiperparámetros, entrenamiento, evaluación y conclusiones.
-Reparto propuesto: **Marcos 1–6** (problema y MDP, unos 3 min 20 s) y **Alejandro 7–13** (algoritmo y resultados, unos 4 min).
+Reparto: **Alejandro 1–6** (problema y MDP, unos 3 min 20 s) y **Marcos 7–13** (algoritmo y resultados, unos 4 min; texto para leer en `guion_marcos.md`).
 La sesión 1 (opcional en la guía) no tiene diapositiva; si preguntan, ver las preguntas de la sesión 1 al final.
 
 ---
@@ -35,7 +35,7 @@ La sesión 1 (opcional en la guía) no tiene diapositiva; si preguntan, ver las 
 - Shaping por potencial: Φ es menos la distancia que le queda. Acercarse suma y alejarse resta.
 - Señalar el mapa: cuanto más oscuro, menos le queda. Es una diferencia de potenciales, así que una ida y vuelta suma cero y no puede «ganar puntos» dando vueltas.
 
-**7 · Algoritmo e hiperparámetros (40 s, empieza Alejandro)**
+**7 · Algoritmo e hiperparámetros (40 s, empieza Marcos)**
 - Es un DQN escrito por nosotros en PyTorch.
 - Usamos lo visto en clase: replay, red objetivo, Double DQN y retornos de 3 pasos, que son la versión hacia delante de las trazas de elegibilidad.
 - Los hiperparámetros están en la tabla. Al acabar nos quedamos con los pesos de la mejor validación.
