@@ -87,35 +87,7 @@
 
 <!-- 3 -->
 <section class="s">
-  <div class="sec">2 · Session 1 results (navigation with tile coding)</div>
-  <h1>Session 1: both agents reach the goal from almost every position</h1>
-  <div class="cuerpo">
-    <div class="col" style="flex:1">
-      <table class="pq">
-        <tr><th>MDP</th><th></th></tr>
-        <tr><td>State</td><td>tile coding of (x, y)</td></tr>
-        <tr><td>Actions</td><td>up, down, left, right</td></tr>
-        <tr><td>Reward</td><td>−1 per step · −100 collision · 0 goal</td></tr>
-        <tr><td>γ · episodes</td><td>0.99 · 2000</td></tr>
-      </table>
-      <table class="pq" style="margin-top:6px">
-        <tr><th>Hyperparameters</th><th class="n">SARSA</th><th class="n">Q-learning</th></tr>
-        <tr><td>Tiles · tilings</td><td class="n">8×8 · 16</td><td class="n">8×8 · 8</td></tr>
-        <tr><td>α</td><td class="n">0.05</td><td class="n">0.1</td></tr>
-        <tr><td>ε (linear to 0)</td><td class="n">0.3 → 0 in 80 %</td><td class="n">0.3 → 0 in 30 %</td></tr>
-        <tr><th>Evaluation (1000 positions)</th><th class="n"></th><th class="n"></th></tr>
-        <tr><td>Success · mean steps</td><td class="n"><b>100 %</b> · 24.0</td><td class="n"><b>99.7 %</b> · 23.1</td></tr>
-      </table>
-    </div>
-    <div class="col" style="flex:1; justify-content:center"><img src="figuras/sesion1_curvas.png">
-      <p class="nota">Lessons carried over: a collision must cost more than any path; failures are <b>loops</b>, so we always validate the greedy policy on many positions.</p></div>
-  </div>
-  <div class="num">3</div>
-</section>
-
-<!-- 4 -->
-<section class="s">
-  <div class="sec">3 · Methodology</div>
+  <div class="sec">2 · Methodology</div>
   <h1>One algorithm for all three environments, trained in order</h1>
   <div class="tubo">
     <div class="caja"><div class="t">Observation</div><div class="v">11 numbers</div><div class="d">agent and object positions, carrying flag</div></div>
@@ -142,12 +114,12 @@
       </ul>
     </div>
   </div>
-  <div class="num">4</div>
+  <div class="num">3</div>
 </section>
 
-<!-- 5 -->
+<!-- 4 -->
 <section class="s">
-  <div class="sec">4 · MDP definition</div>
+  <div class="sec">3 · MDP definition</div>
   <h1>The MDP of each environment</h1>
   <table>
     <tr><th></th><th>Env 1 · pick up</th><th>Env 2 · deliver</th><th>Env 3 · deliver, random objects</th></tr>
@@ -160,12 +132,12 @@
     <tr><td><b>Truncation</b></td><td colspan="3">1000 steps in training, 500 in evaluation (bootstrapping continues after truncation)</td></tr>
   </table>
   <p class="nota" style="margin-top:16px">Transitions are deterministic: each move is 0.25 m; picking works within 0.8 m of the object.</p>
-  <div class="num">5</div>
+  <div class="num">4</div>
 </section>
 
-<!-- 6 -->
+<!-- 5 -->
 <section class="s">
-  <div class="sec">4 · MDP · state</div>
+  <div class="sec">3 · MDP · state</div>
   <h1>The state describes the task from the agent’s point of view</h1>
   <div class="cuerpo">
     <div class="col" style="flex:1.15">
@@ -182,12 +154,12 @@
     </div>
     <div class="col" style="flex:.85; justify-content:center"><img src="figuras/caracteristicas.png"></div>
   </div>
-  <div class="num">6</div>
+  <div class="num">5</div>
 </section>
 
-<!-- 7 -->
+<!-- 6 -->
 <section class="s">
-  <div class="sec">4 · MDP · reward</div>
+  <div class="sec">3 · MDP · reward</div>
   <h1>Reward: pay at the end, charge every step, guide with a potential</h1>
   <div class="cuerpo">
     <div class="col" style="flex:1.1">
@@ -204,12 +176,12 @@
     </div>
     <div class="col" style="flex:.9; justify-content:center"><img src="figuras/potencial.png"></div>
   </div>
-  <div class="num">7</div>
+  <div class="num">6</div>
 </section>
 
-<!-- 8 -->
+<!-- 7 -->
 <section class="s">
-  <div class="sec">4 · Algorithm and hyperparameters</div>
+  <div class="sec">3 · Algorithm and hyperparameters</div>
   <h1>Our own Deep Q-Network, with three improvements seen in class</h1>
   <div class="cuerpo">
     <div class="col" style="flex:1">
@@ -234,12 +206,12 @@
       <p class="nota" style="margin-top:12px">At the end we keep the weights of the <b>best validation</b> (100 positions), not the last ones.</p>
     </div>
   </div>
-  <div class="num">8</div>
+  <div class="num">7</div>
 </section>
 
-<!-- 9 -->
+<!-- 8 -->
 <section class="s">
-  <div class="sec">5 · Training process</div>
+  <div class="sec">4 · Training process</div>
   <h1>Training: first it stops crashing, then it learns the whole task</h1>
   <div style="height:300px"><img src="figuras/curvas.png" style="margin:0 auto; height:100%"></div>
   <table class="pq" style="margin-top:14px">
@@ -249,12 +221,12 @@
     <tr><td>3</td><td class="n">500k · 13,498</td><td class="n">56 min</td><td class="n">step 93,110</td><td class="n">72.4 %</td><td class="n">10.8 %</td><td class="n">16.8 %</td><td class="n">9.4</td><td class="n">33.4</td></tr>
   </table>
   <p class="nota" style="margin-top:8px">Success to mean length: last 500 training episodes, still with ε = 0.05. Random actions (drop, a step into a shelf) explain most training failures; the greedy policy (blue) does not have them.</p>
-  <div class="num">9</div>
+  <div class="num">8</div>
 </section>
 
-<!-- 10 -->
+<!-- 9 -->
 <section class="s">
-  <div class="sec">5 · Training process · what did not work</div>
+  <div class="sec">4 · Training process · what did not work</div>
   <h1>Three mistakes that shaped the final design</h1>
   <div class="cuerpo">
     <div class="col" style="flex:1.05; justify-content:center"><img src="figuras/fallidos.png"></div>
@@ -266,12 +238,12 @@
       </ul>
     </div>
   </div>
-  <div class="num">10</div>
+  <div class="num">9</div>
 </section>
 
-<!-- 11 -->
+<!-- 10 -->
 <section class="s">
-  <div class="sec">6 · Evaluation process · 1000 unseen start positions, greedy policy</div>
+  <div class="sec">5 · Evaluation process · 1000 unseen start positions, greedy policy</div>
   <h1>It almost always finishes, without collisions, close to the shortest path</h1>
   <table>
     <tr><th>Env</th><th class="n">Success</th><th class="n">Collisions</th><th class="n">Drop outside</th><th class="n">Loops (500 steps)</th><th class="n">Mean reward</th><th class="n">Mean length</th><th class="n">Steps if success</th><th class="n">Optimal (BFS)</th><th class="n">Exactly optimal</th></tr>
@@ -281,21 +253,21 @@
   </table>
   <p class="nota" style="margin-top:10px">Mean length includes failed episodes, which last 500 steps. Optimal: shortest path with BFS on the 0.25 m step grid, from the same start and with the same objects.</p>
   <div style="flex:1; min-height:0; margin-top:8px"><img src="figuras/pasos.png" style="margin:0 auto; height:100%"></div>
+  <div class="num">10</div>
+</section>
+
+<!-- 11 -->
+<section class="s">
+  <div class="sec">5 · Evaluation process · the agent in action</div>
+  <h1>Greedy policy trajectories</h1>
+  <div style="flex:1; min-height:0"><img src="figuras/trayectorias.png" style="margin:0 auto; height:100%"></div>
+  <p class="nota" style="margin-top:8px">Dot = start. In env 3, grey dots are the objects of each episode. Videos on the next slide.</p>
   <div class="num">11</div>
 </section>
 
 <!-- 12 -->
 <section class="s">
-  <div class="sec">6 · Evaluation process · the agent in action</div>
-  <h1>Greedy policy trajectories</h1>
-  <div style="flex:1; min-height:0"><img src="figuras/trayectorias.png" style="margin:0 auto; height:100%"></div>
-  <p class="nota" style="margin-top:8px">Dot = start. In env 3, grey dots are the objects of each episode. Videos on the next slide.</p>
-  <div class="num">12</div>
-</section>
-
-<!-- 13 -->
-<section class="s">
-  <div class="sec">6 · Evaluation process · videos</div>
+  <div class="sec">5 · Evaluation process · videos</div>
   <h1>The trained agents, one per environment</h1>
   <img src="../resultados/e1/video.gif" style="position:absolute; left:64px; top:196px; width:360px; height:360px">
   <img src="../resultados/e2/video.gif" style="position:absolute; left:460px; top:196px; width:360px; height:360px">
@@ -304,12 +276,12 @@
     <div style="flex:1"><b>Env 1</b> · pick up</div><div style="flex:1"><b>Env 2</b> · deliver</div><div style="flex:1"><b>Env 3</b> · deliver, random objects</div>
   </div>
   <p class="nota" style="position:absolute; left:72px; top:620px">Greedy policy (ε = 0). Files: resultados/e1, e2 and e3/video.gif.</p>
-  <div class="num">13</div>
+  <div class="num">12</div>
 </section>
 
-<!-- 14 -->
+<!-- 13 -->
 <section class="s">
-  <div class="sec">7 · Conclusions</div>
+  <div class="sec">6 · Conclusions</div>
   <h1>Conclusions</h1>
   <div class="cuerpo">
     <div class="col col3" style="flex:1.2">
@@ -326,7 +298,7 @@
     </div>
     <div class="col" style="flex:.8; justify-content:center"><img src="figuras/fallos_e1.png"></div>
   </div>
-  <div class="num">14</div>
+  <div class="num">13</div>
 </section>
 
 </body>

@@ -13,24 +13,7 @@ El entorno deja coger si el objeto está a 0,6 m o menos del borde del agente, y
 **¿Qué es la observación de 11 números?**
 Posición del agente (2), posición de los 3 objetos (6), si lleva objeto, si ha chocado y si ha entregado. Las dos últimas solo valen 1 al terminar el episodio, así que no las usamos como entrada.
 
-## Diapositiva 3 · Sesión 1
-
-**¿Qué muestran las curvas?**
-El éxito de la política greedy (ε = 0) en 100 posiciones de validación, cada 100 episodios de entrenamiento. No aprende mientras se valida. Las dos acaban en el 100 %. En la evaluación final con 1000 posiciones, SARSA llega al 100 % (24,0 pasos de media) y Q-learning al 99,7 % (23,1 pasos).
-
-**¿Por qué Q-learning sube antes que SARSA?**
-Por dos motivos. Primero, sus hiperparámetros: α = 0,1 frente a 0,05, y ε llega a 0 en el 30 % del entrenamiento (episodio 600) frente al 80 % de SARSA (episodio 1600). Segundo, el algoritmo: Q-learning es off-policy y aprende el valor de la política greedy aunque explore, mientras que SARSA es on-policy y aprende el valor de la política ε-greedy que sigue. Mientras ε es grande, SARSA aprende a ir «con cuidado» y su política greedy tarda más en ser buena. Por eso SARSA da el salto hacia el episodio 1500, cuando ε ya es casi 0.
-
-**¿Por qué SARSA cae al 48 % en el episodio 800?**
-Con aproximación por tiles, actualizar un tile cambia el valor de todas las posiciones que lo comparten. Una actualización puede estropear la acción greedy en una zona y generar bucles. Es el mismo tipo de inestabilidad que vemos luego en DQN.
-
-**¿Qué es el tile coding?**
-Se cubre el plano con varias rejillas (tilings) desplazadas entre sí. Cada posición activa un tile de cada rejilla, y q̂(s, a) es la suma de los pesos de los tiles activos. Con tiles 8×8 y 16 tilings, la resolución efectiva es más fina que la de una sola rejilla.
-
-**¿Por qué choque −100?**
-Con paso −1 y γ = 0,99, el retorno de un camino largo ronda −45. Si chocar costara menos, por ejemplo −5, desde lejos le compensaría estrellarse. −100 = −1/(1 − γ) es peor que cualquier camino.
-
-## Diapositiva 4 · Metodología
+## Diapositiva 3 · Metodología
 
 **¿Por qué «un solo agente por entorno»?**
 El enunciado prohíbe usar dos juegos de pesos en el mismo entorno, por ejemplo uno para ir al objeto y otro para entregarlo. Nuestra red decide en todas las fases. Sabe en cuál está gracias a la característica «lleva objeto» y a que el vector al objetivo cambia de destino al coger.
@@ -41,7 +24,7 @@ El enunciado lo prohíbe, porque eso es deep RL con visión. Calculamos las cara
 **La red pone 15 → 128 → 128 → 6. ¿Y en el entorno 1?**
 En el entorno 1 la salida tiene 5 neuronas, porque no existe soltar. La red tiene unos 19 000 parámetros: 15·128 + 128 + 128·128 + 128 + 128·6 + 6 = 19 334.
 
-## Diapositiva 5 · Definición del MDP
+## Diapositiva 4 · Definición del MDP
 
 **¿Por qué γ = 0,99?**
 Los episodios del entorno 2 y 3 tienen unos 35–40 pasos. Con γ = 0,99, la recompensa de la entrega todavía vale 0,99⁴⁰ ≈ 0,67 desde el inicio. Con un γ más bajo, por ejemplo 0,9, se quedaría en 0,9⁴⁰ ≈ 0,01 y el agente apenas la vería.
@@ -58,7 +41,7 @@ Sí. Las transiciones son deterministas y dependen solo de la posición del agen
 **¿Por qué «+1 al coger» solo en los entornos 2 y 3?**
 En el entorno 1, coger ya es el final: recibe el +10. En el 2 y el 3 es un paso intermedio de la tarea.
 
-## Diapositiva 6 · Estado
+## Diapositiva 5 · Estado
 
 **¿Por qué el vector relativo y no la posición del objeto?**
 Porque la decisión depende de dónde está el objeto respecto al agente, no en el mapa. En el entorno 3 el objeto cambia de sitio; con posiciones absolutas, la red tendría que aprender cada combinación agente–objeto. Con el vector, «el objeto está 1 m a la izquierda» significa lo mismo en cualquier episodio.
@@ -70,9 +53,9 @@ La distancia que puede avanzar el centro del agente en esa dirección antes de t
 Las redes aprenden peor si las entradas tienen escalas muy distintas: posiciones de 0 a 10 frente a indicadores de 0 a 1. Dividimos para que todo quede más o menos en [−1, 1].
 
 **¿Para qué sirve «¿puede coger?» si ya está la distancia?**
-Hace explícito el umbral de 0,8 m. Sin esa característica, la red tendría que aprender el corte exacto a partir de la distancia, y justo en ese borde es donde aparecen los bucles (ver la diapositiva 14).
+Hace explícito el umbral de 0,8 m. Sin esa característica, la red tendría que aprender el corte exacto a partir de la distancia, y justo en ese borde es donde aparecen los bucles (ver la diapositiva 13).
 
-## Diapositiva 7 · Recompensa
+## Diapositiva 6 · Recompensa
 
 **¿Qué es el shaping basado en potencial?**
 Se suma F = Φ(s′) − Φ(s) a la recompensa, con Φ(s) = −distancia que le falta. Si un paso de 0,25 m le acerca, Φ sube y F ≈ +0,25. Si le aleja, F ≈ −0,25. Le da una pista en cada paso, en lugar de esperar a la recompensa final, que es muy rara al principio.
@@ -81,7 +64,7 @@ Se suma F = Φ(s′) − Φ(s) a la recompensa, con Φ(s) = −distancia que le 
 Porque F es una diferencia: en un recorrido que vuelve al mismo sitio, todo se cancela (Φ(s₀) − Φ(s₀) = 0). En todo el episodio, el shaping suma Φ(final) − Φ(inicial), que solo depende de dónde empieza y dónde termina.
 
 **¿Y la garantía de que no cambia la política óptima?**
-El teorema de Ng et al. pide F = γΦ(s′) − Φ(s) con el mismo γ del agente. Nosotros usamos γ = 1 en el shaping, así que la garantía no es exacta, aunque la desviación es pequeña con γ = 0,99 y episodios cortos. Lo hicimos por lo que pasó con γ = 0,99 en el shaping (diapositiva 10). Lo comprobamos con los resultados: los pasos quedan a menos de 1 del óptimo.
+El teorema de Ng et al. pide F = γΦ(s′) − Φ(s) con el mismo γ del agente. Nosotros usamos γ = 1 en el shaping, así que la garantía no es exacta, aunque la desviación es pequeña con γ = 0,99 y episodios cortos. Lo hicimos por lo que pasó con γ = 0,99 en el shaping (diapositiva 9). Lo comprobamos con los resultados: los pasos quedan a menos de 1 del óptimo.
 
 **¿Qué muestra el mapa azul?**
 Φ en el entorno 2 cuando todavía no lleva objeto: menos la distancia más corta «agente → algún objeto → zona», en línea recta. Cuanto más oscuro, menos le falta. Lo más oscuro está junto al objeto 3, porque desde (8, 4) a la zona hay unos 5 m, frente a unos 6 m desde el objeto 1 y 7 m desde el 2. Cerca de la zona es claro porque, sin objeto, primero tiene que bajar a buscarlo. Ojo: es distancia en línea recta, no tiene en cuenta las estanterías.
@@ -92,7 +75,7 @@ Es un hito intermedio. Solo se cobra una vez, porque soltar termina el episodio,
 **¿Por qué −0,1 extra por coger o soltar sin efecto?**
 Esa acción gasta un paso sin moverse. Sin coste extra, la red podría repetirla en bucle.
 
-## Diapositiva 8 · Algoritmo e hiperparámetros
+## Diapositiva 7 · Algoritmo e hiperparámetros
 
 **¿Qué es experience replay y por qué ayuda?**
 Guardamos las transiciones (s, a, r, s′) en una memoria de 100 000 y entrenamos con minibatches de 64 elegidos al azar. Así los ejemplos no van correlacionados, como pasa con pasos seguidos de un mismo episodio, y cada experiencia se reutiliza muchas veces.
@@ -118,12 +101,12 @@ Cuadrática para errores pequeños y lineal para grandes. Un error TD grande, po
 Empieza explorando todo al azar. ε baja linealmente hasta 0,05 durante la primera mitad del entrenamiento y después se queda fijo. Ese 5 % de acciones al azar sigue explorando un poco.
 
 **¿Quedarse con la mejor validación no es hacer trampa?**
-La validación usa 100 posiciones (semilla 2628) distintas de las de la evaluación final: 100 con semilla 2627 en `main.py` y 1000 con semilla 777 en la diapositiva 11. Elegimos con unos datos y medimos con otros.
+La validación usa 100 posiciones (semilla 2628) distintas de las de la evaluación final: 100 con semilla 2627 en `main.py` y 1000 con semilla 777 en la diapositiva 10. Elegimos con unos datos y medimos con otros.
 
 **¿Por qué DQN propio y no stable-baselines3?**
 Para controlar cada pieza (n pasos, Double, guardar el mejor punto) y poder explicarla. SB3 estaba permitido.
 
-## Diapositiva 9 · Curvas de entrenamiento
+## Diapositiva 8 · Curvas de entrenamiento
 
 **¿Qué es cada línea?**
 - Naranja: media móvil de los últimos 100 episodios de entrenamiento con éxito, con la política ε-greedy que se está usando.
@@ -151,7 +134,7 @@ Porque al entrenar 1 de cada 20 acciones es al azar: junto a una estantería, un
 **¿Por qué la longitud media al entrenar (14,0) es menor que en la evaluación (23,7) en el entorno 1?**
 Al entrenar, los fallos son choques, que terminan pronto. En la evaluación los pocos fallos son bucles que duran 500 pasos y suben la media. Si se miran solo los éxitos, la evaluación da 13,0 pasos.
 
-## Diapositiva 10 · Lo que no funcionó
+## Diapositiva 9 · Lo que no funcionó
 
 **¿Por qué −0,01 por paso daba bucles?**
 Con −0,01, dar un paso de más apenas cambia el retorno. Los Q de las acciones quedaban casi empatados: la diferencia era de unas 0,1 sobre valores de unos 11. Con aproximación, un error pequeño basta para que la acción greedy sea la equivocada. Con ε = 0,05 llegaba el 94 % de las veces (lo aleatorio le saca del bucle), pero con greedy, el 53 %. Con −0,1, cada paso de más cuesta 10 veces más y las acciones se separan.
@@ -164,7 +147,7 @@ A 5 m eso es +0,05, más que el coste por paso que teníamos. Quedarse lejos osc
 **Las cifras de esa gráfica, ¿son comparables?**
 Son del entorno 1, política greedy en 100 posiciones. Los tres intentos fallidos se entrenaron 50 000 pasos y la versión final 60 000, así que la comparación es orientativa, con una semilla. El efecto es grande en los tres casos.
 
-## Diapositiva 11 · Evaluación
+## Diapositiva 10 · Evaluación
 
 **¿Cómo se calcula «el óptimo»?**
 Para cada episodio de la evaluación, buscamos con BFS el mínimo de acciones desde la misma posición inicial y con los mismos objetos. Es exacto porque el agente solo se mueve en pasos de 0,25 m, así que se mueve en una rejilla. Cuenta también las acciones de coger y soltar.
@@ -187,7 +170,7 @@ Porque la media incluye los episodios fallidos, y todos son bucles cortados a lo
 **¿Y el retorno medio?**
 Con 1000 posiciones: unos 10,3 en el entorno 1, 15,5 en el 2 y 14,7 en el 3. Se puede descomponer: +10 por el éxito, + (Φ final − Φ inicial) del shaping, que es casi la distancia inicial, −0,1 × pasos (+1 al coger en los entornos 2 y 3). No es comparable entre entornos porque la recompensa es distinta.
 
-## Diapositiva 12 · Trayectorias
+## Diapositiva 11 · Trayectorias
 
 **¿Qué se ve?**
 Recorridos reales de la política greedy desde posiciones de la evaluación. El punto es la salida. En azul, va al objeto; en naranja, lo lleva a la zona. Va en línea casi recta y rodea las estanterías por el extremo. En el entorno 3, los puntos grises son los objetos de ese episodio: va a por el más cómodo, no siempre el mismo.
@@ -198,7 +181,7 @@ Porque solo tiene 4 movimientos (arriba, abajo, izquierda y derecha). Cualquier 
 **¿Siempre va al objeto más cercano?**
 Las características apuntan al objeto más cercano en línea recta, pero la red puede elegir otro si el camino es mejor, porque también recibe la distancia a cada objeto.
 
-## Diapositiva 13 · Vídeos
+## Diapositiva 12 · Vídeos
 
 **¿Cómo se han grabado los vídeos?**
 Con `grabar_videos.py`: carga los pesos de cada entorno y juega 4 episodios seguidos con la política greedy (ε = 0), desde posiciones de la evaluación. Guarda el render del entorno como GIF; cada fotograma lleva el número de episodio, el paso y el evento. No aprende mientras graba.
@@ -206,7 +189,7 @@ Con `grabar_videos.py`: carga los pesos de cada entorno y juega 4 episodios segu
 **¿Por qué solo 4 episodios por entorno?**
 Por tiempo: la presentación dura 8 minutos. La diapositiva anterior enseña varias trayectorias a la vez y la tabla de evaluación resume los 1000 episodios.
 
-## Diapositiva 14 · Conclusiones y fallos
+## Diapositiva 13 · Conclusiones y fallos
 
 **¿Qué es un «bucle de 2 pasos»? Un ejemplo.**
 Desde (2,59; 0,91), en el entorno 1, sube hasta y = 2,41 y oscila entre y = 2,16 y 2,41 hasta agotar los 500 pasos. En y = 2,41 está a 0,83 m del objeto 1: le faltan 3 cm para poder coger. La política greedy es determinista: si en A la mejor acción lleva a B y en B la mejor lleva a A, se queda ahí para siempre. Pasa donde la red estima mal por poco (junto al umbral de 0,8 m), o donde dos opciones valen casi lo mismo. Por ejemplo, bajo la estantería 2 en (5,1; 0,5), rodearla por la izquierda o por la derecha cuesta casi igual, y oscila izquierda–derecha.
@@ -225,3 +208,20 @@ Porque chocar cuesta −10 y termina el episodio, y porque los rayos le dicen ex
 
 **¿Qué haríais con más tiempo?**
 Repetir cada entorno con 3 semillas, porque ahora es una sola. Ya hemos comprobado que el agente del entorno 3 resuelve el 2 sin reentrenar (99,2 % en 1000 posiciones, 0,5 % de choques): ha aprendido la tarea, no las posiciones de los objetos.
+
+## Sesión 1 (sin diapositiva, por si preguntan)
+
+**¿Qué muestran las curvas?**
+El éxito de la política greedy (ε = 0) en 100 posiciones de validación, cada 100 episodios de entrenamiento. No aprende mientras se valida. Las dos acaban en el 100 %. En la evaluación final con 1000 posiciones, SARSA llega al 100 % (24,0 pasos de media) y Q-learning al 99,7 % (23,1 pasos).
+
+**¿Por qué Q-learning sube antes que SARSA?**
+Por dos motivos. Primero, sus hiperparámetros: α = 0,1 frente a 0,05, y ε llega a 0 en el 30 % del entrenamiento (episodio 600) frente al 80 % de SARSA (episodio 1600). Segundo, el algoritmo: Q-learning es off-policy y aprende el valor de la política greedy aunque explore, mientras que SARSA es on-policy y aprende el valor de la política ε-greedy que sigue. Mientras ε es grande, SARSA aprende a ir «con cuidado» y su política greedy tarda más en ser buena. Por eso SARSA da el salto hacia el episodio 1500, cuando ε ya es casi 0.
+
+**¿Por qué SARSA cae al 48 % en el episodio 800?**
+Con aproximación por tiles, actualizar un tile cambia el valor de todas las posiciones que lo comparten. Una actualización puede estropear la acción greedy en una zona y generar bucles. Es el mismo tipo de inestabilidad que vemos luego en DQN.
+
+**¿Qué es el tile coding?**
+Se cubre el plano con varias rejillas (tilings) desplazadas entre sí. Cada posición activa un tile de cada rejilla, y q̂(s, a) es la suma de los pesos de los tiles activos. Con tiles 8×8 y 16 tilings, la resolución efectiva es más fina que la de una sola rejilla.
+
+**¿Por qué choque −100?**
+Con paso −1 y γ = 0,99, el retorno de un camino largo ronda −45. Si chocar costara menos, por ejemplo −5, desde lejos le compensaría estrellarse. −100 = −1/(1 − γ) es peor que cualquier camino.
