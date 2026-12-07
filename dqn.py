@@ -236,9 +236,25 @@ class AgenteDQN:
         torch.save({"pesos": self.q.state_dict(), "config": self.config,
                     "metadatos": metadatos}, ruta)
 
+    def guarda_npz(self, ruta):
+        """Pesos en .npz (formato de la entrega): una matriz por capa + la forma de la red."""
+        pesos = {k: v.cpu().numpy() for k, v in self.q.state_dict().items()}
+        np.savez(ruta, dim_estado=self.config["dim_estado"],
+                 num_acciones=self.config["num_acciones"],
+                 ocultas=np.array(self.config["ocultas"]), **pesos)
+
     @classmethod
     def carga(cls, ruta):
-        datos = torch.load(ruta, weights_only=False)
+        """Carga un agente guardado con ``guarda`` (.pt) o con ``guarda_npz`` (.npz)."""
+        if str(ruta).endswith(".npz"):
+            z = np.load(ruta)
+            datos = {"config": dict(dim_estado=int(z["dim_estado"]),
+                                    num_acciones=int(z["num_acciones"]),
+                                    ocultas=tuple(int(n) for n in z["ocultas"])),
+                     "pesos": {k: torch.from_numpy(z[k]) for k in z.files
+                               if k.startswith("red.")}}
+        else:
+            datos = torch.load(ruta, weights_only=False)
         c = datos["config"]
         agente = cls(c["dim_estado"], c["num_acciones"], ocultas=c["ocultas"])
         agente.q.load_state_dict(datos["pesos"])

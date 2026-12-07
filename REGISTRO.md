@@ -26,3 +26,4 @@ Qué cambiamos para mejorar el entrenamiento, por qué y si funcionó. Lo actual
 | 2026-11-27 | Marcos | todos | Integrar el código de Alejandro en el repo; su evaluación sustituye a la mía | Un solo código. Reevaluado en el Mac de Marcos: mismas cifras | 1000 pos. (s. 777): 97,8 % / 99,1 % / 98,8 % | se queda | `agentes/README.md` |
 | 2026-11-27 | Marcos | todos | SB3 queda instalado pero sin usar | El DQN propio ya funciona | — | acordar | `pyproject.toml` |
 | 2026-12-02 | Marcos | 2 | Evaluar `e3.pt` (entrenado con objetos aleatorios) en el entorno 2 | Ver si generaliza a objetos fijos | 99,2 % éxito, 0,5 % choques (1000 pos., s. 777); `e2.pt`: 99,1 % | pendiente | `presentacion/preguntas.md` |
+| 2026-12-07 | Marcos | todos | Pesos de la entrega en `.npz` (`agentes/G2_entornoN.npz`) y `AgenteDQN.carga` acepta `.npz` | La entrega pide 3 `.npz` | Mismos Q que los `.pt` (dif. 0); 100 pos.: 99 % / 99 % / 97 % | se queda | `dqn.py`, `cuaderno/cuaderno_sesion2.md` |
