@@ -68,8 +68,9 @@ Logs de los fallidos en `logs/fallidos/` y sus pesos en `agentes/fallidos/`.
 
 ## 7. Entrega
 
-Pesos en `.npz` (`agentes/G2_entornoN.npz`, una matriz por capa de la red). Se cargan con
-`python main.py --entorno N --carga agentes/G2_entornoN.npz`; dan los mismos Q que los `.pt` (diferencia 0).
+Pesos en `.npz` (`G2_entornoN.npz`, una matriz por capa de la red): en el repo, en `agentes/`; en el zip de
+entrega, en `pesos/`. Desde `codigo/` se cargan con `python main.py --entorno N --carga ../pesos/G2_entornoN.npz`;
+dan los mismos Q que los `.pt` (diferencia 0).
 
 ## 8. Pendiente / mejoras
 
