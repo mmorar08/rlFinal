@@ -1,7 +1,7 @@
 # Cuaderno de laboratorio · Práctica 3 · Sesión 2 (almacén)
 
 Grupo 2: Marcos Morán y Alejandro Camahort. Recoge lo hecho del 20/11 al 04/12/2026, a partir de `REGISTRO.md`,
-los logs (`logs/`), los comentarios de `recompensa.py` y las evaluaciones. Cifras de «100 pos.»: evaluación de
+los logs de entrenamiento, los comentarios de `recompensa.py` y las evaluaciones. Cifras de «100 pos.»: evaluación de
 `main.py` (100 posiciones, semilla 2627). Cifras de «1000 pos.»: `presentacion/datos.py` (semilla 777).
 
 ## 1. Análisis del entorno (antes de entrenar)
@@ -49,7 +49,7 @@ de los pasos, empieza a aprender a los 1000 pasos. Validación greedy en 100 pos
 | 5 | 1 y 2 | Quedarse con los pesos de la mejor validación | Entorno 1: 88 % → 99 %; entorno 2: 87 % → 99 % | se queda |
 | 6 | 2 y 3 | Retornos de 3 pasos (n = 3) | La recompensa final se propaga antes | se queda |
 
-Logs de los fallidos en `logs/fallidos/` y sus pesos en `agentes/fallidos/`.
+Los logs y los pesos de los experimentos fallidos se guardan en el repositorio del grupo (`logs/fallidos/`, `agentes/fallidos/`); no se entregan.
 
 ## 6. Agentes finales (seed 0)
 

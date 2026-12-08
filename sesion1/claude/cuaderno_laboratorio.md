@@ -1,7 +1,7 @@
 # Cuaderno de laboratorio · Práctica 3 · Sesión 1
 
-> El enunciado pide registrar todo (incluido el trabajo previo). Se va
-> rellenando a medida que avanzamos.
+> El enunciado pide registrar todo, incluido el trabajo previo: diseños,
+> experimentos (también los que no funcionaron) y resultados.
 
 ## 1. Trabajo previo: área de influencia
 
@@ -211,6 +211,31 @@ teórico α₀ ≤ 1 se cumple. Q-learning (off-policy) es más frágil.
 - Para el leaderboard: SARSA para el ranking de llegadas y Q-learning para
   el de pasos.
 
+### Barrido 3 · Programa de ε en Q-learning
+
+Q-learning 8×8, 8 tilings, α = 0,1, 2000 episodios; solo cambia el programa
+de ε. 3 semillas, evaluación greedy en 1000 posiciones (semilla 777); «extra»
+= pasos de más frente al camino mínimo (BFS), en los episodios que llegan.
+Script: `claude/barrido_eps.py . fraccion`. Los resultados de la primera
+ejecución no se apuntaron: se repitió el 2026-12-08 con el mismo código.
+
+| Programa de ε | Llegadas (s0 / s1 / s2) | Media | Choques (total) | Extra medio |
+|---|---|---|---|---|
+| 0,3 → 0 en el 80 % (base) | 995 / 991 / 982 | 989,3 | 6 | 0,45 |
+| 0,3 → 0 en el 60 % | 993 / 986 / 991 | 990,0 | 4 | 0,30 |
+| 0,3 → 0 en el 50 % | 986 / 999 / 995 | 993,3 | 2 | 0,22 |
+| 0,3 → 0 en el 40 % | 986 / 1000 / 990 | 992,0 | 3 | 0,34 |
+| **0,3 → 0 en el 30 %** | **997 / 992 / 995** | **994,7** | **2** | **0,21** |
+| 0,1 → 0 en el 50 % | 989 / 989 / 991 | 989,7 | 4 | 0,29 |
+
+**Conclusión:** para Q-learning conviene dejar de explorar antes. Con ε a 0 en
+el 30 % (episodio 600) llega más veces y con la mitad de pasos de más que con
+el 80 %. Q-learning aprende la política greedy aunque explore, así que no
+necesita una fase larga de exploración; con más episodios greedy afina los
+caminos. Las diferencias entre semillas (hasta 14 llegadas) son del mismo
+orden que entre programas: el 30 % es el mejor de media, no en cada semilla.
+Se elige 0,3 → 0 en el 30 % para el agente de Q-learning entregado.
+
 ## 5. Comparación SARSA vs Q-learning
 
 **Primera comparación (exp. 1 y 2: misma config., seed 0)**
@@ -231,3 +256,19 @@ teórico α₀ ≤ 1 se cumple. Q-learning (off-policy) es más frágil.
   concluir, repetir con varias semillas.
 
 ## 6. Agentes enviados
+
+Configuraciones elegidas a partir de los barridos de la sección 4 (γ = 0,99,
+2000 episodios, choque −100, paso −1). Pesos en `sesion1/entrega/` y salida
+del entrenamiento en `log_sarsa.txt` y `log_q.txt`.
+
+| | SARSA (`G2_sarsa.npz`) | Q-learning (`G2_q_learning.npz`) |
+|---|---|---|
+| Tile coding | 8×8 tiles, 16 tilings (d = 1296) | 8×8 tiles, 8 tilings (d = 648) |
+| α | 0,05 | 0,1 |
+| ε | lineal 0,3 → 0 en el 80 % | lineal 0,3 → 0 en el 30 % |
+| Entrenamiento | 70 852 pasos, 11 s; últimos 200 episodios: 99 % de éxito, 23,9 pasos | 72 359 pasos, 12 s; últimos 200: 100 %, 23,5 pasos |
+| Validación greedy (100 pos.) | 100 / 100, 25,6 pasos | 100 / 100, 24,8 pasos |
+| Evaluación (1000 pos., semilla 777) | **100 %**, 24,0 pasos | **99,7 %**, 23,1 pasos |
+
+SARSA para el ranking de llegadas y Q-learning para el de pasos, como se
+concluye en el barrido 2; el ε de Q-learning sale del barrido 3.
